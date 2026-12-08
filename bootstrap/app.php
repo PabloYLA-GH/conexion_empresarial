@@ -16,17 +16,24 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-    ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->prepend(RestrictPresentationRoutes::class);
-        $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
+   ->withMiddleware(function (Middleware $middleware): void {
 
-        $middleware->web(append: [
-            HandleAppearance::class,
-            EnsureApprovedAccount::class,
-            HandleInertiaRequests::class,
-            AddLinkHeadersForPreloadedAssets::class,
-        ]);
-    })
+    $middleware->trustProxies(
+        at: env('TRUSTED_PROXIES'),
+        headers: Request::HEADER_X_FORWARDED_PROTO
+    );
+
+    $middleware->prepend(RestrictPresentationRoutes::class);
+    $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
+
+    $middleware->web(append: [
+        HandleAppearance::class,
+        EnsureApprovedAccount::class,
+        HandleInertiaRequests::class,
+        AddLinkHeadersForPreloadedAssets::class,
+    ]);
+})
+
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),

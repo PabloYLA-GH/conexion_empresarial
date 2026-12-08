@@ -11,9 +11,10 @@ class RestrictPresentationRoutes
     private const PUBLIC_PATHS = [
         '/',
         'directory',
-        'connections',
         'coming-soon',
         'pre-registro',
+        'aviso-de-privacidad',
+        'terminos-de-uso',
         'up',
     ];
 

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\PreRegistration;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
@@ -36,6 +37,13 @@ class PreRegistrationTest extends TestCase
             'registrant_type' => 'company',
             'contact_name' => 'Ana López',
             'company_name' => 'Empresa Ejemplo',
+            'business_sector' => 'Servicios profesionales',
+            'company_location' => 'Guadalajara, Jalisco',
+            'company_description' => 'Ofrecemos soluciones para negocios locales.',
+            'collaboration_interests' => ['strategic_alliances', 'joint_projects'],
+            'website_url' => 'https://empresa-ejemplo.com',
+            'social_media_url' => 'https://instagram.com/empresa-ejemplo',
+            'review_consent' => true,
             'email' => 'ana@ejemplo.com',
             'phone' => '3331234567',
             'message' => 'Me interesa aparecer en el directorio.',
@@ -46,9 +54,17 @@ class PreRegistrationTest extends TestCase
             'registrant_type' => 'company',
             'contact_name' => 'Ana López',
             'company_name' => 'Empresa Ejemplo',
+            'business_sector' => 'Servicios profesionales',
+            'company_location' => 'Guadalajara, Jalisco',
+            'company_description' => 'Ofrecemos soluciones para negocios locales.',
+            'website_url' => 'https://empresa-ejemplo.com',
+            'social_media_url' => 'https://instagram.com/empresa-ejemplo',
             'email' => 'ana@ejemplo.com',
             'phone' => '3331234567',
         ]);
+        $registration = PreRegistration::query()->firstOrFail();
+        $this->assertSame(['strategic_alliances', 'joint_projects'], $registration->collaboration_interests);
+        $this->assertNotNull($registration->review_consented_at);
         $this->assertDatabaseCount('users', 0);
 
         $this->get('/pre-registro')
@@ -63,6 +79,13 @@ class PreRegistrationTest extends TestCase
             'registrant_type' => 'person',
             'contact_name' => 'Luis Pérez',
             'company_name' => 'Dato anterior',
+            'business_sector' => 'Dato anterior',
+            'company_location' => 'Dato anterior',
+            'company_description' => 'Dato anterior',
+            'collaboration_interests' => ['invalid_option'],
+            'website_url' => 'no-es-una-url',
+            'social_media_url' => 'otra-url-invalida',
+            'review_consent' => true,
             'email' => 'luis@ejemplo.com',
             'phone' => '3312345678',
             'consent' => true,
@@ -72,12 +95,19 @@ class PreRegistrationTest extends TestCase
             'registrant_type' => 'person',
             'contact_name' => 'Luis Pérez',
             'company_name' => null,
+            'business_sector' => null,
+            'company_location' => null,
+            'company_description' => null,
+            'collaboration_interests' => null,
+            'website_url' => null,
+            'social_media_url' => null,
+            'review_consented_at' => null,
             'email' => 'luis@ejemplo.com',
             'phone' => '3312345678',
         ]);
     }
 
-    public function test_a_company_name_is_optional(): void
+    public function test_company_details_and_review_consent_are_required(): void
     {
         $this->post('/pre-registro', [
             'registrant_type' => 'company',
@@ -85,13 +115,65 @@ class PreRegistrationTest extends TestCase
             'email' => 'maria@ejemplo.com',
             'phone' => '3312345678',
             'consent' => true,
+        ])->assertInvalid([
+            'company_name',
+            'business_sector',
+            'company_location',
+            'company_description',
+            'collaboration_interests',
+            'review_consent',
+        ]);
+
+        $this->assertDatabaseCount('pre_registrations', 0);
+    }
+
+    public function test_optional_company_links_can_be_omitted(): void
+    {
+        $this->post('/pre-registro', [
+            'registrant_type' => 'company',
+            'contact_name' => 'María Gómez',
+            'company_name' => 'Taller Ejemplo',
+            'business_sector' => 'Manufactura',
+            'company_location' => 'León, Guanajuato',
+            'company_description' => 'Fabricamos artículos para comercios locales.',
+            'collaboration_interests' => ['suppliers'],
+            'review_consent' => true,
+            'email' => 'maria@ejemplo.com',
+            'phone' => '3312345678',
+            'consent' => true,
         ])->assertRedirect('/pre-registro');
 
         $this->assertDatabaseHas('pre_registrations', [
+            'company_name' => 'Taller Ejemplo',
+            'website_url' => null,
+            'social_media_url' => null,
+        ]);
+    }
+
+    public function test_company_interests_and_optional_links_are_validated(): void
+    {
+        $this->post('/pre-registro', [
             'registrant_type' => 'company',
             'contact_name' => 'María Gómez',
-            'company_name' => null,
+            'company_name' => 'Taller Ejemplo',
+            'business_sector' => 'Manufactura',
+            'company_location' => 'León, Guanajuato',
+            'company_description' => 'Fabricamos artículos para comercios locales.',
+            'collaboration_interests' => ['invalid_option'],
+            'review_consent' => false,
+            'website_url' => 'no-es-una-url',
+            'social_media_url' => 'otra-url-invalida',
+            'email' => 'maria@ejemplo.com',
+            'phone' => '3312345678',
+            'consent' => true,
+        ])->assertInvalid([
+            'collaboration_interests.0',
+            'review_consent',
+            'website_url',
+            'social_media_url',
         ]);
+
+        $this->assertDatabaseCount('pre_registrations', 0);
     }
 
     public function test_invalid_or_unapproved_data_is_not_saved(): void

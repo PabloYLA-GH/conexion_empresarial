@@ -17,12 +17,12 @@ export function HeroSection() {
                 <div className="flex w-full flex-col items-start gap-[28px]">
                     <Eyebrow>Ecosistema digital de vinculación</Eyebrow>
                     <div className="flex w-full flex-col items-start gap-[36px]">
-                        <h1 className="font-heading text-trim w-full text-[40px] leading-[44px] font-extrabold tracking-[-1px] text-[#020618] md:text-[56px] md:leading-[60.48px] md:tracking-[-1.4px]">
+                        <h1 className="text-trim w-full font-heading text-[40px] leading-[44px] font-extrabold tracking-[-1px] text-[#020618] md:text-[56px] md:leading-[60.48px] md:tracking-[-1.4px]">
                             Conecta.
                             <br />
                             Emprende.Crece.
                         </h1>
-                        <p className="font-arial text-trim w-full text-[16px] leading-[24px] text-[#45556c] md:text-[18px] md:leading-[29.25px]">
+                        <p className="text-trim w-full font-arial text-[16px] leading-[24px] text-[#45556c] md:text-[18px] md:leading-[29.25px]">
                             Encuentra empresas, emprendedores y profesionistas
                             de nuestra comunidad. Compra local, colabora y
                             accede a capacitación, recursos y programas de
@@ -42,7 +42,7 @@ export function HeroSection() {
                         restricted
                         presentationHref="/pre-registro"
                         presentationLabel="Quiero participar"
-                        className="flex w-full items-center justify-center px-[24px] py-[18.5px] text-[14px] sm:w-auto"
+                        className="flex w-full items-center justify-center px-[24px] py-[18.5px] text-[16px] sm:w-auto"
                     >
                         Forma parte de la comunidad
                     </OutlineButton>

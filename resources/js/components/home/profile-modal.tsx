@@ -16,7 +16,7 @@ function Divider() {
 function Section({ title, children }: { title: string; children: ReactNode }) {
     return (
         <section className="flex w-full flex-col items-start gap-[28px]">
-            <h3 className="font-arial text-trim text-[14px] leading-[16px] font-bold text-[#45556c] uppercase">
+            <h3 className="text-trim font-arial text-[16px] leading-[22px] font-bold text-[#45556c] uppercase">
                 {title}
             </h3>
             {children}
@@ -47,8 +47,8 @@ export function ProfileModal({
                         }}
                         className="relative mx-auto mt-[184px] mb-[40px] flex w-[719px] max-w-[calc(100%-32px)] flex-col items-center gap-[29px] rounded-[16px] border border-solid border-[#e2e8f0] bg-white px-[38px] py-[40px] outline-none"
                     >
-                        <header className="flex h-[91.67px] w-full items-start gap-[29px]">
-                            <div className="h-full w-[89px] shrink-0 overflow-hidden bg-white p-1">
+                        <header className="flex w-full flex-col items-start gap-[20px] sm:flex-row sm:gap-[29px]">
+                            <div className="h-[92px] w-[89px] shrink-0 overflow-hidden bg-white p-1">
                                 {profile.image && (
                                     <img
                                         src={profile.image}
@@ -58,34 +58,34 @@ export function ProfileModal({
                                     />
                                 )}
                             </div>
-                            <div className="relative flex h-full min-w-px flex-1 flex-col items-start gap-[19px]">
-                                <span className="font-arial flex h-[20px] items-center justify-center rounded-[4px] border border-solid border-[#cad5e2] bg-[#f8fafc] px-[8px] text-[8px] font-bold tracking-[0.4px] text-[#133260] uppercase">
+                            <div className="flex min-w-px flex-1 flex-col items-start gap-[16px]">
+                                <span className="flex h-[24px] items-center justify-center rounded-[4px] border border-solid border-[#cad5e2] bg-[#f8fafc] px-[8px] font-arial text-[12px] font-bold tracking-[0.4px] text-[#133260] uppercase">
                                     Empresa
                                 </span>
-                                <Dialog.Title className="font-heading text-trim text-[30px] leading-[36px] font-extrabold tracking-[-0.75px] text-[#020618]">
+                                <Dialog.Title className="text-trim font-heading text-[30px] leading-[36px] font-extrabold tracking-[-0.75px] text-[#020618]">
                                     {profile.name}
                                 </Dialog.Title>
                                 <p className="flex items-center gap-[6px]">
                                     <MapPin
                                         aria-hidden
-                                        size={12}
+                                        size={14}
                                         strokeWidth={1.5}
                                         className="text-[#90a1b9]"
                                     />
-                                    <span className="font-arial text-trim text-[12px] leading-[16px] text-[#62748e]">
+                                    <span className="text-trim font-arial text-[13px] leading-[20px] text-[#62748e]">
                                         {profile.location}
                                     </span>
                                 </p>
-                                <div className="absolute top-[17px] right-0 flex items-center gap-[20px]">
+                                <div className="flex flex-wrap items-center gap-[12px]">
                                     <button
                                         type="button"
                                         aria-label="Marcar como favorito"
                                         aria-pressed={favorite}
                                         onClick={() => setFavorite((v) => !v)}
-                                        className="flex size-[33px] cursor-pointer items-center justify-center rounded-full border border-solid border-[#cad5e2] bg-white text-[#62748e]"
+                                        className="flex size-[40px] cursor-pointer items-center justify-center rounded-full border border-solid border-[#cad5e2] bg-white text-[#62748e]"
                                     >
                                         <Heart
-                                            size={14}
+                                            size={16}
                                             strokeWidth={1.5}
                                             fill={
                                                 favorite
@@ -96,15 +96,15 @@ export function ProfileModal({
                                     </button>
                                     <button
                                         type="button"
-                                        className="flex h-[31px] cursor-pointer items-center gap-[8px] rounded-[8px] bg-[#133260] px-[12px]"
+                                        className="flex min-h-[40px] cursor-pointer items-center gap-[8px] rounded-[8px] bg-[#133260] px-[12px]"
                                     >
                                         <Send
                                             aria-hidden
-                                            size={12}
+                                            size={14}
                                             strokeWidth={1.75}
                                             className="text-white"
                                         />
-                                        <span className="font-arial text-trim text-[12px] leading-[16px] font-bold whitespace-nowrap text-white">
+                                        <span className="text-trim font-arial text-[14px] leading-[20px] font-bold whitespace-nowrap text-white">
                                             Solicitar contacto
                                         </span>
                                     </button>
@@ -115,7 +115,7 @@ export function ProfileModal({
                         <Divider />
 
                         <Section title="Descripción y trayectoria">
-                            <p className="font-arial text-trim w-full text-[14px] leading-[20px] text-[#45556c]">
+                            <p className="text-trim w-full font-arial text-[14px] leading-[20px] text-[#45556c]">
                                 {profile.description}
                             </p>
                         </Section>
@@ -127,7 +127,7 @@ export function ProfileModal({
                                 {profile.products.map((product) => (
                                     <li
                                         key={product}
-                                        className="font-arial flex h-[56px] items-center rounded-[16px] border border-solid border-[#e2e8f0] bg-[#f8fafc] px-[20px] text-[14px] text-[#314158]"
+                                        className="flex h-[56px] items-center rounded-[16px] border border-solid border-[#e2e8f0] bg-[#f8fafc] px-[20px] font-arial text-[14px] text-[#314158]"
                                     >
                                         <span className="text-trim leading-[20px]">
                                             {product}
@@ -144,7 +144,7 @@ export function ProfileModal({
                                 <h4 className="font-arial text-[14px] leading-[16px] font-bold text-[#0f172b]">
                                     {profile.collaboration.title}
                                 </h4>
-                                <p className="font-arial text-trim w-full text-[14px] leading-[20px] text-[#45556c]">
+                                <p className="text-trim w-full font-arial text-[14px] leading-[20px] text-[#45556c]">
                                     {profile.collaboration.text}
                                 </p>
                             </div>
@@ -154,7 +154,7 @@ export function ProfileModal({
 
                         <Section title="Información de contacto">
                             <div className="grid w-full grid-cols-1 gap-[16px] sm:grid-cols-[298px_1fr]">
-                                <p className="font-arial flex h-[56px] items-center gap-[8px] rounded-[16px] border border-solid border-[#e2e8f0] bg-white px-[20px] text-[12px] text-[#314158]">
+                                <p className="flex min-h-[56px] items-center gap-[8px] rounded-[16px] border border-solid border-[#e2e8f0] bg-white px-[20px] py-[8px] font-arial text-[14px] text-[#314158]">
                                     <Phone
                                         aria-hidden
                                         size={12}
@@ -163,7 +163,7 @@ export function ProfileModal({
                                     />
                                     {profile.contact.phone}
                                 </p>
-                                <p className="font-arial flex h-[56px] items-center gap-[8px] rounded-[16px] border border-solid border-[#e2e8f0] bg-white px-[20px] text-[12px] text-[#314158]">
+                                <p className="flex min-h-[56px] items-center gap-[8px] rounded-[16px] border border-solid border-[#e2e8f0] bg-white px-[20px] py-[8px] font-arial text-[14px] break-all text-[#314158]">
                                     <Mail
                                         aria-hidden
                                         size={12}

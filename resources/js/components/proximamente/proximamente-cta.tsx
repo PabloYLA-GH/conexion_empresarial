@@ -10,10 +10,10 @@ export function ProximamenteCta() {
         <>
             <section className="mx-auto flex w-full max-w-[1216px] flex-col items-start gap-[80px] rounded-[16px] bg-[#133260] px-[35px] py-[67px] md:hidden">
                 <div className="flex w-full flex-col items-start gap-[27px]">
-                    <h2 className="font-heading text-trim w-full text-[26px] leading-[36px] font-extrabold tracking-[-0.75px] text-white">
+                    <h2 className="text-trim w-full font-heading text-[26px] leading-[36px] font-extrabold tracking-[-0.75px] text-white">
                         Forma parte de Cilider desde esta primera etapa
                     </h2>
-                    <p className="font-arial w-full text-[14px] leading-[26px] text-[#e2e8f0]">
+                    <p className="w-full font-arial text-[14px] leading-[26px] text-[#e2e8f0]">
                         {presentationMode
                             ? 'Explora las empresas de la comunidad. Si te interesa participar, déjanos tus datos y te contactaremos en la siguiente etapa.'
                             : 'Crea tu cuenta, registra tu perfil empresarial o profesional y comienza a conectar con aliados, proveedores y oportunidades de la comunidad.'}
@@ -30,7 +30,7 @@ export function ProximamenteCta() {
                             strokeWidth={1.75}
                             className="text-white"
                         />
-                        <span className="font-arial text-trim text-[14px] leading-[20px] font-bold whitespace-nowrap text-white">
+                        <span className="text-trim font-arial text-[16px] leading-[24px] font-bold whitespace-nowrap text-white">
                             Explorar directorio
                         </span>
                     </a>
@@ -38,7 +38,7 @@ export function ProximamenteCta() {
                         href={register().url}
                         presentationHref="/pre-registro"
                         presentationLabel="Quiero participar"
-                        className="flex w-full items-center justify-center gap-[10px] rounded-[8px] border border-solid border-white bg-white px-[25px] py-[20px] font-bold text-[#133260]"
+                        className="flex w-full items-center justify-center gap-[10px] rounded-[8px] border border-solid border-white bg-white px-[25px] py-[20px] font-arial text-[16px] leading-[24px] font-bold text-[#133260]"
                     >
                         <UserPlus
                             aria-hidden
@@ -46,7 +46,7 @@ export function ProximamenteCta() {
                             strokeWidth={1.75}
                             className="text-[#133260]"
                         />
-                        <span className="font-arial text-trim text-[14px] leading-[20px] font-bold whitespace-nowrap text-[#133260]">
+                        <span className="text-trim font-arial text-[16px] leading-[24px] font-bold whitespace-nowrap text-[#133260]">
                             Registrarme ahora
                         </span>
                     </PresentationLink>
@@ -54,14 +54,14 @@ export function ProximamenteCta() {
             </section>
             <section className="mx-auto hidden w-full max-w-[1216px] flex-col items-start gap-[24px] rounded-[16px] bg-[#133260] p-[24px] md:flex lg:h-[276px] lg:flex-row lg:items-center lg:justify-between lg:gap-0 lg:pt-[61px] lg:pr-[73px] lg:pb-[61px] lg:pl-[48px]">
                 <div className="flex w-full flex-col items-start gap-[16px] lg:w-[560px]">
-                    <h2 className="font-heading text-trim w-full text-[30px] leading-[31px] font-extrabold tracking-[-0.75px] text-white">
+                    <h2 className="text-trim w-full font-heading text-[30px] leading-[31px] font-extrabold tracking-[-0.75px] text-white">
                         Comienza hoy en los módulos activos de
                         <br />
                         la primera etapa
                     </h2>
-                    <p className="font-arial w-full text-[16px] leading-[26px] text-[#e2e8f0]">
+                    <p className="w-full font-arial text-[16px] leading-[26px] text-[#e2e8f0]">
                         {presentationMode
-                            ? 'Ya puedes explorar el Directorio y las Vinculaciones. Si te interesa participar, completa el pre-registro y te contactaremos en la siguiente etapa.'
+                            ? 'Ya puedes explorar el Directorio. Si te interesa participar, completa el pre-registro y te contactaremos en la siguiente etapa.'
                             : 'Mientras preparamos estas nuevas áreas, ya puedes explorar el Directorio, publicar en Vinculaciones y registrar tu perfil para revisión.'}
                     </p>
                 </div>
@@ -69,7 +69,7 @@ export function ProximamenteCta() {
                 <div className="flex w-full shrink-0 flex-col gap-[10px] sm:w-auto sm:flex-row sm:items-center">
                     <a
                         href="/directory"
-                        className="flex h-[56px] w-full items-center justify-center gap-[10px] rounded-[8px] border border-solid border-[#4f5d72] bg-[#142743] sm:w-[166px]"
+                        className="flex h-[56px] w-full items-center justify-center gap-[10px] rounded-[8px] border border-solid border-[#4f5d72] bg-[#142743] sm:w-[190px]"
                     >
                         <Compass
                             aria-hidden
@@ -77,7 +77,7 @@ export function ProximamenteCta() {
                             strokeWidth={1.75}
                             className="text-white"
                         />
-                        <span className="font-arial text-trim text-[14px] leading-[20px] font-bold whitespace-nowrap text-white">
+                        <span className="text-trim font-arial text-[16px] leading-[24px] font-bold whitespace-nowrap text-white">
                             Explorar directorio
                         </span>
                     </a>
@@ -85,7 +85,7 @@ export function ProximamenteCta() {
                         href={register().url}
                         presentationHref="/pre-registro"
                         presentationLabel="Quiero participar"
-                        className="flex h-[56px] w-full items-center justify-center gap-[10px] rounded-[8px] border border-solid border-white bg-white font-bold text-[#133260] sm:w-[166px]"
+                        className="flex h-[56px] w-full items-center justify-center gap-[10px] rounded-[8px] border border-solid border-white bg-white font-arial text-[16px] leading-[24px] font-bold text-[#133260] sm:w-[190px]"
                     >
                         <UserPlus
                             aria-hidden
@@ -93,7 +93,7 @@ export function ProximamenteCta() {
                             strokeWidth={1.75}
                             className="text-[#133260]"
                         />
-                        <span className="font-arial text-trim text-[14px] leading-[20px] font-bold whitespace-nowrap text-[#133260]">
+                        <span className="text-trim font-arial text-[16px] leading-[24px] font-bold whitespace-nowrap text-[#133260]">
                             Registrarme ahora
                         </span>
                     </PresentationLink>

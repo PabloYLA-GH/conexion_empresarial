@@ -57,10 +57,10 @@ export function PrimaryButton({
             href={href}
             className={`flex shrink-0 items-center justify-center gap-[10px] rounded-[8px] border border-solid border-[#133260] bg-[#133260] ${className}`}
         >
-            <span className="font-arial text-trim text-[14px] leading-[20px] font-bold whitespace-nowrap text-white">
+            <span className="text-trim font-arial text-[16px] leading-[24px] font-bold whitespace-nowrap text-white">
                 {children}
             </span>
-            <Glyph src="arrow-hero.svg" className="size-[9.333px]" />
+            <Glyph src="arrow-hero.svg" className="size-[11px]" />
         </Anchor>
     );
 }
@@ -69,7 +69,7 @@ export function PrimaryButton({
 export function OutlineButton({
     href,
     children,
-    className = 'px-[24px] py-[18.5px] text-[14px]',
+    className = 'px-[24px] py-[18.5px] text-[16px]',
     restricted,
     presentationHref,
     presentationLabel,
@@ -82,7 +82,7 @@ export function OutlineButton({
             presentationLabel={presentationLabel}
             className={`flex shrink-0 items-center justify-center rounded-[8px] border border-solid border-[#cad5e2] ${className}`}
         >
-            <span className="font-arial text-trim leading-[20px] font-bold whitespace-nowrap text-[#0f172b]">
+            <span className="text-trim font-arial leading-[24px] font-bold whitespace-nowrap text-[#0f172b]">
                 {children}
             </span>
         </Anchor>
@@ -94,10 +94,10 @@ export function TextLink({
     href,
     children,
     arrow,
-    arrowClassName = 'size-[7.333px]',
+    arrowClassName = 'size-[9px]',
     arrowInset,
     className = 'gap-[9px]',
-    textClassName = 'text-[12px]',
+    textClassName = 'text-[14px]',
 }: {
     href: string;
     children: ReactNode;
@@ -110,7 +110,7 @@ export function TextLink({
     return (
         <a href={href} className={`flex shrink-0 items-center ${className}`}>
             <span
-                className={`font-arial text-trim leading-[20px] font-bold whitespace-nowrap text-[#133260] ${textClassName}`}
+                className={`text-trim font-arial leading-[22px] font-bold whitespace-nowrap text-[#133260] ${textClassName}`}
             >
                 {children}
             </span>

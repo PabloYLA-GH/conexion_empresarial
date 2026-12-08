@@ -72,6 +72,10 @@ if (is_dir($pagesPath)) {
         $uri = (string) preg_replace('/\[([^\]]+)\]/', '{$1}', $uri);
         $uri = trim($uri, '/');
 
+        if ($uri === 'connections') {
+            continue;
+        }
+
         if ($registeredUris->has($uri)) {
             continue;
         }

@@ -10,5 +10,35 @@
 }
 @import 'tw-animate-css';
 
+@font-face {
+    font-family: 'Ranade';
+    src: url('/fonts/ranade/ranade-regular.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Ranade';
+    src: url('/fonts/ranade/ranade-medium.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Ranade';
+    src: url('/fonts/ranade/ranade-bold.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+
+@theme {
+    --font-sans: 'Ranade', Arial, sans-serif;
+    --font-arial: 'Ranade', Arial, sans-serif;
+    --font-heading: 'Plus Jakarta Sans', Arial, sans-serif;
+}
+
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';

@@ -11,7 +11,7 @@ class PresentationModeTest extends TestCase
     {
         config()->set('presentation.enabled', true);
 
-        foreach (['/', '/directory', '/connections', '/coming-soon', '/pre-registro', '/up'] as $path) {
+        foreach (['/', '/directory', '/coming-soon', '/pre-registro', '/aviso-de-privacidad', '/terminos-de-uso', '/up'] as $path) {
             $this->get($path)->assertOk();
         }
 
@@ -38,6 +38,7 @@ class PresentationModeTest extends TestCase
             '/two-factor-challenge',
             '/.well-known/passkey-endpoints',
             '/welcome',
+            '/connections',
         ] as $path) {
             $this->get($path)->assertNotFound();
         }
@@ -67,5 +68,7 @@ class PresentationModeTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->where('presentationMode', false)
                 ->etc());
+
+        $this->get('/connections')->assertNotFound();
     }
 }

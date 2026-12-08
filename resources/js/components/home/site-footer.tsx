@@ -1,12 +1,13 @@
 import { Link } from '@inertiajs/react';
+import { Facebook, Instagram, Linkedin, Phone } from 'lucide-react';
 import BrandLogo from '@/components/brand-logo';
 import { PresentationLink } from '@/components/presentation-link';
 import { FillIcon } from './glyph';
 
 const heading =
-    'text-trim w-full font-heading text-[12px] leading-[16px] font-semibold tracking-[0.6px] text-[#e2e8f0] uppercase';
+    'text-trim w-full font-heading text-[13px] leading-[18px] font-semibold tracking-[0.5px] text-[#e2e8f0] uppercase';
 const link =
-    'text-trim w-full font-arial text-[14px] leading-[20px] text-[#90a1b9]';
+    'text-trim w-full font-arial text-[15px] leading-[22px] text-[#a8b6c8]';
 
 export function SiteFooter() {
     return (
@@ -15,20 +16,20 @@ export function SiteFooter() {
                 <div className="flex w-full min-w-0 flex-col items-start gap-[78px] xl:w-[307.96px] xl:shrink-0">
                     <div className="flex w-full flex-col items-start gap-[25px] xl:w-[268px]">
                         <BrandLogo className="h-[90px] w-auto max-w-full" />
-                        <p className="font-arial text-trim text-[14px] leading-[22.75px] text-[#90a1b9]">
+                        <p className="text-trim font-arial text-[14px] leading-[22.75px] text-[#90a1b9]">
                             Conectamos personas, negocios y
                             <br />
                             oportunidades para impulsar el crecimiento
                             <br />
                             de nuestra comunidad.
                         </p>
-                        <p className="font-arial text-trim text-[12px] leading-[16px] text-[#62748e]">
+                        <p className="text-trim font-arial text-[13px] leading-[19px] text-[#90a1b9]">
                             Plataforma digital de vinculación empresarial,
                             <br />
                             profesional y comunitaria.
                         </p>
                     </div>
-                    <p className="font-arial text-trim text-[12px] leading-[16px] text-[#62748e] xl:whitespace-nowrap">
+                    <p className="text-trim font-arial text-[13px] leading-[19px] text-[#90a1b9] xl:whitespace-nowrap">
                         © 2026 Cilider. Todos los derechos reservados.
                     </p>
                 </div>
@@ -44,9 +45,6 @@ export function SiteFooter() {
                     <Link href="/directory" className={link}>
                         Directorio empresarial y profesional
                     </Link>
-                    <Link href="/connections" className={link}>
-                        Vinculaciones
-                    </Link>
                     <Link href="/coming-soon" className={link}>
                         Próximamente
                     </Link>
@@ -56,10 +54,40 @@ export function SiteFooter() {
                     <p className={heading}>Contacto y comunidad</p>
                     <p className="flex items-center gap-[8px]">
                         <FillIcon src="icon-mail.svg" className="size-[16px]" />
-                        <span className="font-arial text-trim text-[14px] leading-[20px] break-all text-[#90a1b9] xl:whitespace-nowrap">
-                            Contacto próximamente
-                        </span>
+                        <a
+                            href="mailto:contacto@cilider.org"
+                            className="text-trim font-arial text-[15px] leading-[22px] break-all text-[#a8b6c8] xl:whitespace-nowrap"
+                        >
+                            contacto@cilider.org
+                        </a>
                     </p>
+                    <p className="flex items-center gap-[8px] font-arial text-[15px] leading-[22px] text-[#a8b6c8]">
+                        <Phone aria-hidden="true" size={16} />
+                        <span>Teléfono próximamente</span>
+                    </p>
+                    <div className="flex items-center gap-4 text-[#90a1b9]">
+                        <span
+                            role="img"
+                            aria-label="Facebook próximamente"
+                            title="Facebook próximamente"
+                        >
+                            <Facebook aria-hidden="true" size={18} />
+                        </span>
+                        <span
+                            role="img"
+                            aria-label="Instagram próximamente"
+                            title="Instagram próximamente"
+                        >
+                            <Instagram aria-hidden="true" size={18} />
+                        </span>
+                        <span
+                            role="img"
+                            aria-label="LinkedIn próximamente"
+                            title="LinkedIn próximamente"
+                        >
+                            <Linkedin aria-hidden="true" size={18} />
+                        </span>
+                    </div>
                 </div>
 
                 <div className="flex w-full min-w-0 flex-col items-start gap-[21px] xl:w-[187px] xl:shrink-0">
@@ -75,7 +103,12 @@ export function SiteFooter() {
                     <PresentationLink href="/login" className={link}>
                         Acceso para integrantes
                     </PresentationLink>
-                    <span className={link}>Aviso de privacidad</span>
+                    <Link href="/aviso-de-privacidad" className={link}>
+                        Aviso de privacidad
+                    </Link>
+                    <Link href="/terminos-de-uso" className={link}>
+                        Términos de uso
+                    </Link>
                 </div>
             </div>
         </footer>

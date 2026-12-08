@@ -102,9 +102,10 @@ Estas imágenes son archivos públicos y no dependen de la base de datos.
 ## Modo presentación
 
 Con `PRESENTATION_MODE=true` (valor predeterminado), solo se pueden visitar las
-páginas públicas `/`, `/directory`, `/connections`, `/coming-soon` y
-`/pre-registro`, además de `/up` para comprobar el estado del servidor. Solo
-`POST /pre-registro` puede escribir datos. Las rutas de cuenta, panel y ajustes
+páginas públicas `/`, `/directory`, `/coming-soon`,
+`/pre-registro`, `/aviso-de-privacidad` y `/terminos-de-uso`, además de `/up`
+para comprobar el estado del servidor. Solo `POST /pre-registro` puede escribir
+datos. Las rutas de cuenta, panel y ajustes
 permanecen en el código, pero responden con 404 en este modo. Los enlaces de
 registro de cuenta llevan al pre-registro y los de acceso siguen ocultos.
 Para volver a habilitar las rutas privadas en una etapa
@@ -115,13 +116,15 @@ configuración en caché si corresponde.
 
 El formulario público `/pre-registro` guarda las solicitudes en la tabla
 `pre_registrations`. No crea usuarios ni publica empresas en el directorio.
-Se capturan tipo de interesado, nombre de contacto, correo, teléfono, nombre
-de empresa opcional, mensaje opcional y fecha de autorización de contacto.
+Se capturan tipo de interesado, nombre de contacto, correo y teléfono. Para
+empresas se exigen nombre, giro, ubicación, descripción, al menos un interés
+de colaboración y autorización de revisión. Sitio web, red social y mensaje
+son opcionales. Se guardan las fechas de autorización correspondientes.
 El formulario limita los envíos a cinco por minuto por dirección IP.
 
 Después de desplegar esta versión en el VPS, ejecuta `php artisan migrate`
-para crear la tabla. Los registros se consultan directamente en la base de
-datos; no hay una vista pública para mostrar los datos recibidos.
+para crear o actualizar la tabla. Los registros se consultan directamente en
+la base de datos; no hay una vista pública para mostrar los datos recibidos.
 
 ## Verificación
 

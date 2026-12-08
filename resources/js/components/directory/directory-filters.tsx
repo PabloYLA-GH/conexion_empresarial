@@ -9,7 +9,7 @@ import {
 const sortOptions = ['Nombre A-Z', 'Nombre Z-A'];
 
 const labelClass =
-    'text-trim w-full font-arial text-[12px] leading-[16px] font-bold text-[#314158]';
+    'text-trim w-full font-arial text-[13px] leading-[18px] font-bold text-[#314158]';
 const controlClass =
     'flex w-full items-center gap-[8px] rounded-[8px] border border-solid bg-[#f8fafc] px-[20px]';
 
@@ -79,7 +79,7 @@ function DropdownField({
             <div
                 ref={root}
                 onKeyDown={onKeyDown}
-                className="relative h-[40px] w-full"
+                className="relative h-[44px] w-full"
             >
                 <button
                     id={id}
@@ -95,7 +95,7 @@ function DropdownField({
                         open ? 'border-[#0f172b]' : 'border-[#cad5e2]'
                     }`}
                 >
-                    <span className="font-arial truncate text-[14px] text-[#314158]">
+                    <span className="truncate font-arial text-[15px] text-[#314158]">
                         {value || placeholder}
                     </span>
                     <Glyph
@@ -119,7 +119,7 @@ function DropdownField({
                                 aria-selected={selectedIndex === index}
                                 onMouseEnter={() => setActive(index)}
                                 onClick={() => choose(index)}
-                                className={`font-arial flex min-h-[28px] shrink-0 cursor-pointer items-center rounded-[6px] px-[11px] text-[14px] ${
+                                className={`flex min-h-[32px] shrink-0 cursor-pointer items-center rounded-[6px] px-[11px] font-arial text-[15px] ${
                                     active === index
                                         ? 'bg-[#f8fafc] text-[#0f172b]'
                                         : 'text-[#62748e]'
@@ -163,7 +163,7 @@ export function DirectoryFilters({
                                 src="icon-filters.svg"
                                 className="size-[16px]"
                             />
-                            <h2 className="font-heading text-trim text-[14px] leading-[20px] font-bold whitespace-nowrap text-[#0f172b]">
+                            <h2 className="text-trim font-heading text-[16px] leading-[22px] font-bold whitespace-nowrap text-[#0f172b]">
                                 Filtros y búsqueda
                             </h2>
                         </div>
@@ -177,7 +177,7 @@ export function DirectoryFilters({
                                 className="size-[9px]"
                                 inset="-5.56%"
                             />
-                            <span className="font-arial text-trim text-[12px] leading-[16px] whitespace-nowrap text-[#62748e]">
+                            <span className="text-trim font-arial text-[14px] leading-[20px] whitespace-nowrap text-[#62748e]">
                                 Limpiar
                             </span>
                         </button>
@@ -191,7 +191,7 @@ export function DirectoryFilters({
                             Buscador general
                         </label>
                         <div
-                            className={`h-[42px] border-[#cad5e2] ${controlClass}`}
+                            className={`h-[46px] border-[#cad5e2] ${controlClass}`}
                         >
                             <Glyph
                                 src="icon-search.svg"
@@ -210,7 +210,7 @@ export function DirectoryFilters({
                                     })
                                 }
                                 placeholder="Nombre, negocio, servicio..."
-                                className="font-arial min-w-px flex-1 bg-transparent text-[14px] text-[#0f172b] outline-none placeholder:text-[#0f172b]/50 [&::-webkit-search-cancel-button]:hidden"
+                                className="min-w-px flex-1 bg-transparent font-arial text-[15px] text-[#0f172b] outline-none placeholder:text-[#0f172b]/50 [&::-webkit-search-cancel-button]:hidden"
                             />
                         </div>
                     </div>

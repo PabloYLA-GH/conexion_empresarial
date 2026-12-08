@@ -11,7 +11,6 @@ import { HairLine } from './glyph';
 const nav = [
     { label: 'Inicio', href: '/' },
     { label: 'Directorio', href: '/directory' },
-    { label: 'Vinculaciones', href: '/connections' },
     { label: 'Próximamente', href: '/coming-soon' },
 ];
 
@@ -26,7 +25,8 @@ export function SiteHeader() {
                 <div className="flex h-[56px] items-center justify-between xl:hidden">
                     <Link
                         href="/"
-                        className="font-heading text-trim flex items-center gap-2 text-[18px] leading-[28px] font-extrabold tracking-[-0.45px] whitespace-nowrap text-[#133260]"
+                        onClick={() => setMenuOpen(false)}
+                        className="text-trim flex items-center gap-2 font-heading text-[20px] leading-[28px] font-extrabold tracking-[-0.45px] whitespace-nowrap text-[#133260]"
                     >
                         <span className="flex size-8 shrink-0 items-center justify-center">
                             <AppLogoIcon className="size-7" />
@@ -63,7 +63,7 @@ export function SiteHeader() {
 
                     <nav
                         aria-label="Navegación principal"
-                        className="flex w-full flex-col items-start xl:absolute xl:top-[66px] xl:left-[394.05px] xl:w-[358px] xl:flex-row xl:items-center xl:justify-between xl:gap-0"
+                        className="flex w-full flex-col items-start xl:absolute xl:top-[61px] xl:left-[394.05px] xl:w-[350px] xl:flex-row xl:items-center xl:justify-between xl:gap-0"
                     >
                         {nav.map((item) => {
                             const active = isCurrentUrl(item.href);
@@ -73,7 +73,8 @@ export function SiteHeader() {
                                     key={item.href}
                                     href={item.href}
                                     aria-current={active ? 'page' : undefined}
-                                    className={`font-arial text-trim relative py-[9px] text-[16px] leading-[20px] whitespace-nowrap xl:py-0 xl:text-[14px] ${
+                                    onClick={() => setMenuOpen(false)}
+                                    className={`text-trim relative py-[12px] font-arial text-[18px] leading-[24px] whitespace-nowrap xl:py-0 xl:text-[16px] ${
                                         active
                                             ? 'xl:after:content-[" "] font-extrabold text-[#133260] xl:after:absolute xl:after:top-[29px] xl:after:right-0 xl:after:left-0 xl:after:h-[2px] xl:after:bg-[#133260]'
                                             : 'font-semibold text-[#45556c]'
@@ -88,7 +89,8 @@ export function SiteHeader() {
                     {presentationMode && (
                         <Link
                             href="/pre-registro"
-                            className="font-arial mt-[40px] flex h-[46px] w-full items-center justify-center rounded-[8px] bg-[#133260] px-[15px] text-[12px] font-bold text-white xl:absolute xl:top-[55px] xl:right-0 xl:mt-0 xl:h-auto xl:w-auto xl:py-[12px]"
+                            onClick={() => setMenuOpen(false)}
+                            className="mt-[32px] flex h-[50px] w-full items-center justify-center rounded-[8px] bg-[#133260] px-[18px] font-arial text-[16px] leading-[24px] font-bold text-white xl:absolute xl:top-[50px] xl:right-0 xl:mt-0 xl:h-[46px] xl:w-auto"
                         >
                             Quiero participar
                         </Link>
@@ -98,7 +100,7 @@ export function SiteHeader() {
                         <div className="mt-[40px] flex w-full flex-col gap-[12px] xl:mt-0 xl:contents">
                             <PresentationLink
                                 href={auth.user ? dashboard() : login()}
-                                className="font-arial text-trim flex h-[46px] w-full items-center justify-center rounded-[8px] border border-solid border-[#cad5e2] bg-white text-[14px] leading-[20px] font-bold whitespace-nowrap text-[#0f172b] xl:absolute xl:top-[66px] xl:left-[1010px] xl:h-auto xl:w-auto xl:border-0 xl:bg-transparent xl:font-semibold xl:text-[#45556c]"
+                                className="text-trim flex h-[46px] w-full items-center justify-center rounded-[8px] border border-solid border-[#cad5e2] bg-white font-arial text-[14px] leading-[20px] font-bold whitespace-nowrap text-[#0f172b] xl:absolute xl:top-[66px] xl:left-[1010px] xl:h-auto xl:w-auto xl:border-0 xl:bg-transparent xl:font-semibold xl:text-[#45556c]"
                             >
                                 {auth.user ? 'Ir al panel' : 'Iniciar sesión'}
                             </PresentationLink>
@@ -108,7 +110,7 @@ export function SiteHeader() {
                                     as="button"
                                     className="flex items-center justify-center rounded-[8px] bg-[#133260] px-[15px] py-[12px] font-bold text-white xl:absolute xl:top-[55px] xl:right-0"
                                 >
-                                    <span className="font-arial text-trim text-[12px] leading-[20px] font-bold whitespace-nowrap text-white">
+                                    <span className="text-trim font-arial text-[12px] leading-[20px] font-bold whitespace-nowrap text-white">
                                         Cerrar sesión
                                     </span>
                                 </PresentationLink>
@@ -117,7 +119,7 @@ export function SiteHeader() {
                                     href={register()}
                                     className="flex h-[46px] w-full items-center justify-center rounded-[8px] bg-[#133260] px-[15px] py-[12px] font-bold text-white xl:absolute xl:top-[55px] xl:left-[1115px] xl:h-auto xl:w-auto"
                                 >
-                                    <span className="font-arial text-trim text-[12px] leading-[20px] font-bold whitespace-nowrap text-white">
+                                    <span className="text-trim font-arial text-[12px] leading-[20px] font-bold whitespace-nowrap text-white">
                                         Registrarme
                                     </span>
                                 </PresentationLink>

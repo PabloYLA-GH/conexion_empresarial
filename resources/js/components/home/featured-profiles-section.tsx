@@ -20,7 +20,7 @@ export function FeaturedProfilesSection() {
                 </SectionHeading>
                 <OutlineButton
                     href="/directory"
-                    className="px-[14px] py-[12px] text-[12px]"
+                    className="px-[16px] py-[12px] text-[15px]"
                 >
                     Consultar todos los perfiles
                 </OutlineButton>

@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { FillIcon, Glyph, HairLine } from '@/components/home/glyph';
+import {
+    initialDirectoryFilters,
+    type DirectoryFilterValues,
+} from '@/lib/company-filters';
+
+const sortOptions = ['Nombre A-Z', 'Nombre Z-A'];
 
 const labelClass =
     'text-trim w-full font-arial text-[12px] leading-[16px] font-bold text-[#314158]';
@@ -10,68 +16,55 @@ const controlClass =
 type DropdownProps = {
     id: string;
     label: string;
-    /** Texto que se muestra mientras no se elige ninguna opción. */
     placeholder: string;
     options: string[];
-    /** Alto del panel según Figma (px). Si se omite, se ajusta al contenido. */
-    panelHeight?: number;
+    value: string;
+    onChange: (value: string) => void;
 };
 
-/**
- * Lista desplegable con el diseño de Figma (panel blanco de 280 px de ancho,
- * fila seleccionada con fondo claro y el resto en gris).
- */
 function DropdownField({
     id,
     label,
     placeholder,
     options,
-    panelHeight,
+    value,
+    onChange,
 }: DropdownProps) {
-    const [value, setValue] = useState<string | null>(null);
     const [open, setOpen] = useState(false);
     const [active, setActive] = useState(0);
     const root = useRef<HTMLDivElement>(null);
+    const allOptions = [placeholder, ...options];
+    const selectedIndex = value ? Math.max(options.indexOf(value) + 1, 0) : 0;
 
-    // Cierra al hacer clic fuera y vuelve al valor inicial con "Limpiar".
     useEffect(() => {
-        const onPointerDown = (event: MouseEvent) => {
+        const onPointerDown = (event: PointerEvent) => {
             if (!root.current?.contains(event.target as Node)) {
                 setOpen(false);
             }
         };
-        const onReset = () => {
-            setValue(null);
-            setOpen(false);
-        };
-        const form = root.current?.closest('form');
 
-        document.addEventListener('mousedown', onPointerDown);
-        form?.addEventListener('reset', onReset);
-
-        return () => {
-            document.removeEventListener('mousedown', onPointerDown);
-            form?.removeEventListener('reset', onReset);
-        };
+        document.addEventListener('pointerdown', onPointerDown);
+        return () => document.removeEventListener('pointerdown', onPointerDown);
     }, []);
 
     const choose = (index: number) => {
-        setValue(options[index]);
+        onChange(index === 0 ? '' : (options[index - 1] ?? ''));
         setActive(index);
         setOpen(false);
     };
 
-    const onKeyDown = (event: KeyboardEvent) => {
+    const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
         if (event.key === 'Escape') {
             setOpen(false);
         } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
             event.preventDefault();
             setOpen(true);
-            setActive((current) =>
-                event.key === 'ArrowDown'
-                    ? Math.min(current + 1, options.length - 1)
-                    : Math.max(current - 1, 0),
-            );
+            setActive((current) => {
+                const next = open ? current : selectedIndex;
+                return event.key === 'ArrowDown'
+                    ? Math.min(next + 1, allOptions.length - 1)
+                    : Math.max(next - 1, 0);
+            });
         } else if (event.key === 'Enter' && open) {
             event.preventDefault();
             choose(active);
@@ -88,54 +81,53 @@ function DropdownField({
                 onKeyDown={onKeyDown}
                 className="relative h-[40px] w-full"
             >
-                <input type="hidden" name={id} value={value ?? ''} />
                 <button
                     id={id}
                     type="button"
                     aria-haspopup="listbox"
+                    aria-controls={`${id}-options`}
                     aria-expanded={open}
-                    onClick={() => setOpen((current) => !current)}
+                    onClick={() => {
+                        setActive(selectedIndex);
+                        setOpen((current) => !current);
+                    }}
                     className={`h-full cursor-pointer justify-between text-left ${controlClass} ${
                         open ? 'border-[#0f172b]' : 'border-[#cad5e2]'
                     }`}
                 >
-                    <span className="font-arial text-[14px] text-[#314158]">
-                        {value ?? placeholder}
+                    <span className="font-arial truncate text-[14px] text-[#314158]">
+                        {value || placeholder}
                     </span>
                     <Glyph
                         src="chevron-down.svg"
-                        className="h-[6.5px] w-[13px]"
+                        className="h-[6.5px] w-[13px] shrink-0"
                         inset="-5.44% -2.72% -10.88% -2.72%"
                     />
                 </button>
 
                 {open && (
                     <ul
+                        id={`${id}-options`}
                         role="listbox"
                         aria-labelledby={id}
-                        style={{ height: panelHeight }}
-                        className="absolute top-[calc(100%+6px)] left-[-21px] z-20 flex w-[280px] flex-col gap-[5px] rounded-[12px] border border-solid border-[#e2e8f0] bg-white px-[14px] pt-[18.5px] pb-[18px]"
+                        className="absolute top-[calc(100%+6px)] left-0 z-20 flex max-h-60 w-full flex-col gap-[5px] overflow-y-auto rounded-[12px] border border-solid border-[#e2e8f0] bg-white px-[14px] py-[18px]"
                     >
-                        {options.map((option, index) => {
-                            const selected = index === active;
-
-                            return (
-                                <li
-                                    key={`${option}-${index}`}
-                                    role="option"
-                                    aria-selected={value === option}
-                                    onMouseEnter={() => setActive(index)}
-                                    onClick={() => choose(index)}
-                                    className={`font-arial flex h-[24px] shrink-0 cursor-pointer items-center rounded-[6px] px-[11px] text-[14px] ${
-                                        selected
-                                            ? 'bg-[#f8fafc] text-[#0f172b]'
-                                            : 'text-[#0f172b]/50'
-                                    }`}
-                                >
-                                    {option}
-                                </li>
-                            );
-                        })}
+                        {allOptions.map((option, index) => (
+                            <li
+                                key={option}
+                                role="option"
+                                aria-selected={selectedIndex === index}
+                                onMouseEnter={() => setActive(index)}
+                                onClick={() => choose(index)}
+                                className={`font-arial flex min-h-[28px] shrink-0 cursor-pointer items-center rounded-[6px] px-[11px] text-[14px] ${
+                                    active === index
+                                        ? 'bg-[#f8fafc] text-[#0f172b]'
+                                        : 'text-[#62748e]'
+                                }`}
+                            >
+                                {option}
+                            </li>
+                        ))}
                     </ul>
                 )}
             </div>
@@ -143,11 +135,24 @@ function DropdownField({
     );
 }
 
-export function DirectoryFilters() {
+type DirectoryFiltersProps = {
+    filters: DirectoryFilterValues;
+    categories: string[];
+    locations: string[];
+    onChange: (filters: DirectoryFilterValues) => void;
+};
+
+export function DirectoryFilters({
+    filters,
+    categories,
+    locations,
+    onChange,
+}: DirectoryFiltersProps) {
     return (
         <form
             role="search"
             aria-label="Filtros y búsqueda"
+            onSubmit={(event) => event.preventDefault()}
             className="flex w-full shrink-0 items-start self-start rounded-[12px] border border-solid border-[#e2e8f0] bg-white px-[20px] pt-[24px] pb-[35px] lg:w-[280px]"
         >
             <div className="flex min-w-px flex-1 flex-col items-start gap-[24px]">
@@ -163,7 +168,8 @@ export function DirectoryFilters() {
                             </h2>
                         </div>
                         <button
-                            type="reset"
+                            type="button"
+                            onClick={() => onChange(initialDirectoryFilters)}
                             className="flex shrink-0 cursor-pointer items-center gap-[4px]"
                         >
                             <Glyph
@@ -196,6 +202,13 @@ export function DirectoryFilters() {
                                 id="q"
                                 name="q"
                                 type="search"
+                                value={filters.query}
+                                onChange={(event) =>
+                                    onChange({
+                                        ...filters,
+                                        query: event.target.value,
+                                    })
+                                }
                                 placeholder="Nombre, negocio, servicio..."
                                 className="font-arial min-w-px flex-1 bg-transparent text-[14px] text-[#0f172b] outline-none placeholder:text-[#0f172b]/50 [&::-webkit-search-cancel-button]:hidden"
                             />
@@ -205,36 +218,29 @@ export function DirectoryFilters() {
                         id="categoria"
                         label="Categoría"
                         placeholder="Todas las categorías"
-                        panelHeight={236}
-                        options={[
-                            'Empresarios',
-                            'Profesionistas',
-                            'Emprendedores',
-                            'Profesionistas',
-                            'Servicios',
-                            'Productores',
-                            'Organizaciones',
-                        ]}
+                        options={categories}
+                        value={filters.category}
+                        onChange={(category) =>
+                            onChange({ ...filters, category })
+                        }
                     />
                     <DropdownField
                         id="ubicacion"
                         label="Ubicación"
                         placeholder="Todas las ubicaciones"
-                        panelHeight={213}
-                        options={[
-                            'Ciudad de méxico, CDMX',
-                            'Guadalajara, Jalisco',
-                            'Mérida, Yucatán',
-                            'Monterrey, Nuevo León',
-                            'Puebla, Puebla',
-                            'Querétaro, Querétaro',
-                        ]}
+                        options={locations}
+                        value={filters.location}
+                        onChange={(location) =>
+                            onChange({ ...filters, location })
+                        }
                     />
                     <DropdownField
                         id="orden"
                         label="Ordenar por"
-                        placeholder="Destacados y recientes"
-                        options={['Destacados y recientes']}
+                        placeholder="Destacados primero"
+                        options={sortOptions}
+                        value={filters.sort}
+                        onChange={(sort) => onChange({ ...filters, sort })}
                     />
                 </div>
             </div>

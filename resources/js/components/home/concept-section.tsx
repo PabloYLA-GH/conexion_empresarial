@@ -33,10 +33,10 @@ export function ConceptSection() {
         <div className="mx-auto flex w-full max-w-[1216px] flex-col gap-[40px] lg:flex-row lg:items-center lg:justify-between lg:gap-0">
             <SectionHeading
                 eyebrow="Concepto y filosofía"
-                title="¿Qué es Comunidad 360°?"
+                title="¿Qué es Cilider?"
                 className="w-full lg:w-[454px]"
             >
-                Comunidad 360° no es solamente un directorio empresarial. Es un
+                Cilider no es solamente un directorio empresarial. Es un
                 ecosistema pensado para articular capacidades, conocimientos,
                 negocios, experiencias y oportunidades reales de crecimiento
                 colectivo en cinco dimensiones complementarias.

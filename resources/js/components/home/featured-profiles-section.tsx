@@ -1,21 +1,9 @@
 import { OutlineButton } from './buttons';
-import { IMG } from './glyph';
-import { ProfileCard, profileBase } from './profile-card';
-import type { Profile } from './profile-card';
+import { companies } from '@/data/companies';
+import { ProfileCard } from './profile-card';
 import { SectionHeading } from './section-heading';
 
-// Orden de lectura de la cuadrícula 3 × 3 tal como aparece en el diseño.
-const profiles: Profile[] = [
-    'card-9.png',
-    'card-7.png',
-    'card-8.png',
-    'card-12.png',
-    'card-10.png',
-    'card-11.png',
-    'card-15.png',
-    'card-13.png',
-    'card-14.png',
-].map((file) => ({ ...profileBase, image: `${IMG}/${file}` }));
+const featuredCompanies = companies.filter((company) => company.featured);
 
 export function FeaturedProfilesSection() {
     return (
@@ -39,9 +27,9 @@ export function FeaturedProfilesSection() {
             </div>
 
             <div className="grid grid-cols-1 gap-x-[17px] gap-y-[22px] sm:grid-cols-2 lg:grid-cols-3">
-                {profiles.map((profile) => (
+                {featuredCompanies.map((profile) => (
                     <ProfileCard
-                        key={profile.image}
+                        key={profile.slug}
                         profile={profile}
                         className="min-h-[513px]"
                     />

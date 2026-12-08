@@ -23,7 +23,7 @@ export default function ForgotPassword({ status }: { status?: string }) {
                 >
                     <div className="flex flex-col gap-[19px]">
                         <p className="font-arial text-trim text-[12px] leading-[16px] font-bold tracking-[0.6px] text-[#133260] uppercase">
-                            Acceso a Comunidad 360°
+                            Acceso a Cilider
                         </p>
                         <div className="flex flex-col gap-[32px]">
                             <h1
@@ -125,7 +125,7 @@ export default function ForgotPassword({ status }: { status?: string }) {
                             href={register()}
                             className="text-[14px] font-bold text-[#133260] hover:underline"
                         >
-                            Registrarme en Comunidad 360°
+                            Registrarme en Cilider
                         </Link>
                     </p>
                 </section>

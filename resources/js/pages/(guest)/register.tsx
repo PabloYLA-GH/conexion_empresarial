@@ -165,7 +165,7 @@ export default function Register({
                         id="registration-title"
                         className="font-heading mt-3 text-[30px] leading-[36px] font-extrabold tracking-[-0.75px] text-[#020618] sm:text-[34px]"
                     >
-                        Forma parte de Comunidad 360°
+                        Forma parte de Cilider
                     </h1>
                     <p className="font-arial mt-4 text-[15px] leading-6 text-[#45556c]">
                         Crea tu cuenta y envía los datos iniciales de tu perfil.

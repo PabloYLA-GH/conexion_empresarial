@@ -2,7 +2,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { Heart, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import type { Profile } from './profile-card';
+import type { Company } from '@/data/companies';
 
 /** Línea divisoria de 0 px de alto (como en Figma: solo el trazo, sin ocupar espacio). */
 function Divider() {
@@ -29,7 +29,7 @@ export function ProfileModal({
     open,
     onOpenChange,
 }: {
-    profile: Profile;
+    profile: Company;
     open: boolean;
     onOpenChange: (open: boolean) => void;
 }) {
@@ -48,10 +48,16 @@ export function ProfileModal({
                         className="relative mx-auto mt-[184px] mb-[40px] flex w-[719px] max-w-[calc(100%-32px)] flex-col items-center gap-[29px] rounded-[16px] border border-solid border-[#e2e8f0] bg-white px-[38px] py-[40px] outline-none"
                     >
                         <header className="flex h-[91.67px] w-full items-start gap-[29px]">
-                            <div
-                                aria-hidden
-                                className="h-full w-[89px] shrink-0 bg-[#f8fafc]"
-                            />
+                            <div className="h-full w-[89px] shrink-0 overflow-hidden bg-white p-1">
+                                {profile.image && (
+                                    <img
+                                        src={profile.image}
+                                        alt=""
+                                        decoding="async"
+                                        className="size-full object-contain"
+                                    />
+                                )}
+                            </div>
                             <div className="relative flex h-full min-w-px flex-1 flex-col items-start gap-[19px]">
                                 <span className="font-arial flex h-[20px] items-center justify-center rounded-[4px] border border-solid border-[#cad5e2] bg-[#f8fafc] px-[8px] text-[8px] font-bold tracking-[0.4px] text-[#133260] uppercase">
                                     Empresa
@@ -110,7 +116,7 @@ export function ProfileModal({
 
                         <Section title="Descripción y trayectoria">
                             <p className="font-arial text-trim w-full text-[14px] leading-[20px] text-[#45556c]">
-                                {profile.description}.
+                                {profile.description}
                             </p>
                         </Section>
 

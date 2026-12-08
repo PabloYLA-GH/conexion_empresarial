@@ -1,15 +1,39 @@
 import { Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
+import { PresentationLink } from '@/components/presentation-link';
 import { Glyph } from './glyph';
 
 type LinkProps = {
     href: string | { url: string };
     children: ReactNode;
     className?: string;
+    restricted?: boolean;
+    presentationHref?: string;
+    presentationLabel?: ReactNode;
 };
 
-function Anchor({ href, children, className }: LinkProps) {
+function Anchor({
+    href,
+    children,
+    className,
+    restricted,
+    presentationHref,
+    presentationLabel,
+}: LinkProps) {
     const to = typeof href === 'string' ? href : href.url;
+
+    if (restricted) {
+        return (
+            <PresentationLink
+                href={href}
+                className={className}
+                presentationHref={presentationHref}
+                presentationLabel={presentationLabel}
+            >
+                {children}
+            </PresentationLink>
+        );
+    }
 
     return to.startsWith('#') ? (
         <a href={to} className={className}>
@@ -46,10 +70,16 @@ export function OutlineButton({
     href,
     children,
     className = 'px-[24px] py-[18.5px] text-[14px]',
+    restricted,
+    presentationHref,
+    presentationLabel,
 }: LinkProps) {
     return (
         <Anchor
             href={href}
+            restricted={restricted}
+            presentationHref={presentationHref}
+            presentationLabel={presentationLabel}
             className={`flex shrink-0 items-center justify-center rounded-[8px] border border-solid border-[#cad5e2] ${className}`}
         >
             <span className="font-arial text-trim leading-[20px] font-bold whitespace-nowrap text-[#0f172b]">

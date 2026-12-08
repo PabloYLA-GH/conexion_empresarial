@@ -15,7 +15,7 @@ export function DirectoryHero() {
                     <Eyebrow>EMPRESARIOS</Eyebrow>
                     <div className="flex w-full flex-col items-start gap-[36px]">
                         <h1 className="font-heading text-trim w-full text-[50px] leading-[60.48px] font-extrabold tracking-[-1.4px] text-[#020618] md:text-[56px] md:leading-[60.48px] md:tracking-[-1.4px]">
-                            Descubre quiénes integran esta gran Comunidad
+                            Descubre quiénes forman parte de Cilider
                         </h1>
                         <p className="font-arial text-trim w-full text-[16px] leading-[24px] text-[#45556c] md:text-[18px] md:leading-[29.25px]">
                             Empresarios que trabajan todos los días para

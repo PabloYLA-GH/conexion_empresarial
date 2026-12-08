@@ -42,6 +42,7 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'name' => config('app.name'),
+            'presentationMode' => config('presentation.enabled'),
             'auth' => [
                 'user' => $request->user(),
             ],

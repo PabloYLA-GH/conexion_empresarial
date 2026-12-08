@@ -1,9 +1,18 @@
 <?php
 
+use App\Http\Controllers\PreRegistrationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 require __DIR__.'/settings.php';
+
+Route::get('pre-registro', fn (Request $request) => inertia('pre-registro', [
+    'submitted' => (bool) $request->session()->get('preRegistrationSuccess', false),
+]))->name('pre-registration.create');
+
+Route::post('pre-registro', [PreRegistrationController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('pre-registration.store');
 
 $pagesPath = resource_path('js/pages');
 

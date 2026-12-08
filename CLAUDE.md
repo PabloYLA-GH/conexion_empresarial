@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 Guía para trabajar en este repositorio.
 
 ## Stack
@@ -12,22 +14,42 @@ Guía para trabajar en este repositorio.
 ## Comandos
 
 ```bash
+./vendor/bin/sail up -d                        # levantar contenedores (app en :8000, Vite en :5173)
+./vendor/bin/sail npm run dev                  # servidor de Vite
 ./vendor/bin/sail artisan test                 # pruebas
+./vendor/bin/sail artisan test --filter=test_nombre_del_metodo   # una sola prueba
+./vendor/bin/sail artisan test tests/Feature/Database/ProfileTest.php
 ./vendor/bin/sail artisan migrate:fresh --seed # reconstruir la base local con datos de prueba
 ./vendor/bin/sail bin pint                     # formato (vendor/bin/pint)
 ./vendor/bin/sail bin phpstan analyse          # análisis estático, Larastan nivel 7 (vendor/bin/phpstan)
+./vendor/bin/sail npm run check                # lint + formato del frontend (vite-plus: `vp check`; `check:fix` corrige)
+./vendor/bin/sail npm run types:check          # tsc --noEmit
+./vendor/bin/sail composer ci:check            # todo lo anterior: npm check + tsc + pint --test + phpstan + pruebas
 ```
 
 PHP no está instalado en el equipo, así que las herramientas de `vendor/bin` se ejecutan dentro del contenedor con `sail bin`.
+
+El frontend usa vite-plus (`vp`) en lugar de Vite/ESLint/Prettier directos; su configuración de lint y formato está en `vite.config.ts`.
 
 Todo cambio debe pasar Pint y Larastan nivel 7 antes de abrir un Pull Request.
 
 Antes de cualquier push, ejecuta `./vendor/bin/sail composer ci:check`; es exactamente lo que corre la CI.
 
+## Arquitectura
+
+- **Rutas → páginas Inertia.** `routes/web.php` y `routes/settings.php` mapean a componentes en `resources/js/pages/` (`Route::inertia('directorio', 'directorio')` renderiza `pages/directorio.tsx`). Las vistas públicas (`home`, `directorio`, `vinculaciones`, `proximamente`) aún usan datos estáticos del frontend, no consultas a la base.
+- **Wayfinder.** `resources/js/routes`, `resources/js/actions` y `resources/js/wayfinder` los genera el plugin de Vite a partir de las rutas y controladores de Laravel; están en `.gitignore` y no se editan a mano. En el frontend se importan rutas tipadas (`import { directory, register } from '@/routes'`).
+- **Autenticación con Fortify + aprobación administrativa.** El registro (`CreateNewUser`) crea en una transacción el `User` y su `Profile` en estado `pending`, con ubicación, categoría y contacto principales. `RegisteredMemberController` reemplaza al controlador de Fortify para **no** iniciar sesión tras registrarse y redirige a `registration.pending`. Solo entran los usuarios con `approval_status = approved`: lo comprueban `Fortify::authenticateUsing` (en `FortifyServiceProvider`) y el middleware `EnsureApprovedAccount` (en el grupo `web`, también después de la petición para cubrir passkeys y 2FA).
+- **Dominio.** `User` 1→N `Profile` (identificado públicamente por `public_id` ULID y `slug`), que tiene `locations`, `contacts`, `categories` (pivote con `is_primary`), `offerings`, `opportunities` (vinculaciones, con moderación) y `applications`. La lógica de negocio con reglas de autorización va en clases de `app/Actions/` (p. ej. `Opportunities/SubmitApplication`), apoyada en los scopes `Profile::published()` y `Opportunity::publiclyVisible()`.
+- **PostgreSQL.** Una migración habilita las extensiones `unaccent` y `pg_trgm`.
+- **Shadcn/ui.** `resources/js/components/ui/*` viene del starter kit y está excluido del lint y del formato.
+
 ## Idioma
 
-- Código en inglés: clases, métodos, variables, tablas, columnas, rutas y commits.
+- Código en inglés: clases, métodos, funciones, variables, componentes de React, tablas, columnas y rutas.
 - Interfaz en español: textos visibles para el usuario, mensajes de validación y correos.
+- Documentación técnica, comentarios explicativos, descripciones de Pull Requests y comunicación con el equipo en español.
+- Commits en inglés con [Conventional Commits](https://www.conventionalcommits.org/): `tipo(ámbito opcional): descripción` en imperativo y minúsculas, p. ej. `feat(auth): add account approval flow`, `fix(directory): correct card photo height on mobile`. Tipos habituales: `feat`, `fix`, `refactor`, `test`, `docs`, `style`, `chore`, `ci`, `build`, `perf`. Los commits anteriores en español no siguen esta convención; no reescribir el historial.
 
 ## Modelos
 

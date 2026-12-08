@@ -39,6 +39,9 @@ export function HeroSection() {
                     </PrimaryButton>
                     <OutlineButton
                         href={register()}
+                        restricted
+                        presentationHref="/pre-registro"
+                        presentationLabel="Quiero participar"
                         className="flex w-full items-center justify-center px-[24px] py-[18.5px] text-[14px] sm:w-auto"
                     >
                         Forma parte de la comunidad

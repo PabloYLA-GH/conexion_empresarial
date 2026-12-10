@@ -1,15 +1,39 @@
 import { Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
+import { PresentationLink } from '@/components/presentation-link';
 import { Glyph } from './glyph';
 
 type LinkProps = {
     href: string | { url: string };
     children: ReactNode;
     className?: string;
+    restricted?: boolean;
+    presentationHref?: string;
+    presentationLabel?: ReactNode;
 };
 
-function Anchor({ href, children, className }: LinkProps) {
+function Anchor({
+    href,
+    children,
+    className,
+    restricted,
+    presentationHref,
+    presentationLabel,
+}: LinkProps) {
     const to = typeof href === 'string' ? href : href.url;
+
+    if (restricted) {
+        return (
+            <PresentationLink
+                href={href}
+                className={className}
+                presentationHref={presentationHref}
+                presentationLabel={presentationLabel}
+            >
+                {children}
+            </PresentationLink>
+        );
+    }
 
     return to.startsWith('#') ? (
         <a href={to} className={className}>
@@ -33,10 +57,10 @@ export function PrimaryButton({
             href={href}
             className={`flex shrink-0 items-center justify-center gap-[10px] rounded-[8px] border border-solid border-[#133260] bg-[#133260] ${className}`}
         >
-            <span className="font-arial text-[14px] leading-[20px] font-bold whitespace-nowrap text-white text-trim">
+            <span className="text-trim font-arial text-[16px] leading-[24px] font-bold whitespace-nowrap text-white">
                 {children}
             </span>
-            <Glyph src="arrow-hero.svg" className="size-[9.333px]" />
+            <Glyph src="arrow-hero.svg" className="size-[11px]" />
         </Anchor>
     );
 }
@@ -45,14 +69,20 @@ export function PrimaryButton({
 export function OutlineButton({
     href,
     children,
-    className = 'px-[24px] py-[18.5px] text-[14px]',
+    className = 'px-[24px] py-[18.5px] text-[16px]',
+    restricted,
+    presentationHref,
+    presentationLabel,
 }: LinkProps) {
     return (
         <Anchor
             href={href}
+            restricted={restricted}
+            presentationHref={presentationHref}
+            presentationLabel={presentationLabel}
             className={`flex shrink-0 items-center justify-center rounded-[8px] border border-solid border-[#cad5e2] ${className}`}
         >
-            <span className="font-arial leading-[20px] font-bold whitespace-nowrap text-[#0f172b] text-trim">
+            <span className="text-trim font-arial leading-[24px] font-bold whitespace-nowrap text-[#0f172b]">
                 {children}
             </span>
         </Anchor>
@@ -64,10 +94,10 @@ export function TextLink({
     href,
     children,
     arrow,
-    arrowClassName = 'size-[7.333px]',
+    arrowClassName = 'size-[9px]',
     arrowInset,
     className = 'gap-[9px]',
-    textClassName = 'text-[12px]',
+    textClassName = 'text-[14px]',
 }: {
     href: string;
     children: ReactNode;
@@ -80,7 +110,7 @@ export function TextLink({
     return (
         <a href={href} className={`flex shrink-0 items-center ${className}`}>
             <span
-                className={`font-arial leading-[20px] font-bold whitespace-nowrap text-[#133260] text-trim ${textClassName}`}
+                className={`text-trim font-arial leading-[22px] font-bold whitespace-nowrap text-[#133260] ${textClassName}`}
             >
                 {children}
             </span>

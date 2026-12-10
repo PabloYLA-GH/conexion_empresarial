@@ -9,7 +9,7 @@ export function HeroSection() {
             <div className="relative order-first h-[250px] w-full md:order-last md:h-full md:min-w-px md:flex-1">
                 <img
                     alt="Personas de la comunidad trabajando en equipo en un espacio de coworking"
-                    src={`${IMG}/hero.png`}
+                    src={`${IMG}/hero.jpg`}
                     className="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
                 />
             </div>
@@ -17,12 +17,12 @@ export function HeroSection() {
                 <div className="flex w-full flex-col items-start gap-[28px]">
                     <Eyebrow>Ecosistema digital de vinculación</Eyebrow>
                     <div className="flex w-full flex-col items-start gap-[36px]">
-                        <h1 className="w-full font-heading text-[40px] leading-[44px] font-extrabold tracking-[-1px] text-[#020618] text-trim md:text-[56px] md:leading-[60.48px] md:tracking-[-1.4px]">
-                            Conecta.
+                        <h1 className="text-trim w-full font-heading text-[40px] leading-[44px] font-extrabold tracking-[-1px] text-[#020618] md:text-[56px] md:leading-[60.48px] md:tracking-[-1.4px]">
+                            Crecemos mejor
                             <br />
-                            Emprende.Crece.
+                            cuando conectamos.
                         </h1>
-                        <p className="w-full font-arial text-[16px] leading-[24px] text-[#45556c] text-trim md:text-[18px] md:leading-[29.25px]">
+                        <p className="text-trim w-full font-arial text-[16px] leading-[24px] text-[#45556c] md:text-[18px] md:leading-[29.25px]">
                             Encuentra empresas, emprendedores y profesionistas
                             de nuestra comunidad. Compra local, colabora y
                             accede a capacitación, recursos y programas de
@@ -39,7 +39,10 @@ export function HeroSection() {
                     </PrimaryButton>
                     <OutlineButton
                         href={register()}
-                        className="flex w-full items-center justify-center px-[24px] py-[18.5px] text-[14px] sm:w-auto"
+                        restricted
+                        presentationHref="/pre-registro"
+                        presentationLabel="Quiero participar"
+                        className="flex w-full items-center justify-center px-[24px] py-[18.5px] text-[16px] sm:w-auto"
                     >
                         Forma parte de la comunidad
                     </OutlineButton>

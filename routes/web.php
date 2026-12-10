@@ -1,9 +1,18 @@
 <?php
 
+use App\Http\Controllers\PreRegistrationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 require __DIR__.'/settings.php';
+
+Route::get('pre-registro', fn (Request $request) => inertia('pre-registro', [
+    'submitted' => (bool) $request->session()->get('preRegistrationSuccess', false),
+]))->name('pre-registration.create');
+
+Route::post('pre-registro', [PreRegistrationController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('pre-registration.store');
 
 $pagesPath = resource_path('js/pages');
 
@@ -63,13 +72,19 @@ if (is_dir($pagesPath)) {
         $uri = (string) preg_replace('/\[([^\]]+)\]/', '{$1}', $uri);
         $uri = trim($uri, '/');
 
+        if ($uri === 'connections') {
+            continue;
+        }
+
         if ($registeredUris->has($uri)) {
             continue;
         }
 
         $registeredUris->put($uri, true);
 
-        $routeName = str_replace(['/', '[', ']'], ['.', '', ''], $cleanPath);
+        $routeName = $uri === ''
+            ? 'home'
+            : str_replace(['/', '[', ']'], ['.', '', ''], $uri);
 
         $route = Route::get($uri === '' ? '/' : $uri, fn (Request $request) => inertia(
             $component,

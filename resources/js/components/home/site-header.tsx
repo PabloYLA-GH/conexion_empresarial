@@ -2,19 +2,21 @@ import { Link, usePage } from '@inertiajs/react';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { dashboard, login, logout, register } from '@/routes';
+import AppLogoIcon from '@/components/app-logo-icon';
+import BrandLogo from '@/components/brand-logo';
+import { PresentationLink } from '@/components/presentation-link';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { HairLine } from './glyph';
 
 const nav = [
     { label: 'Inicio', href: '/' },
     { label: 'Directorio', href: '/directory' },
-    { label: 'Vinculaciones', href: '/connections' },
     { label: 'Próximamente', href: '/coming-soon' },
 ];
 
 export function SiteHeader() {
     const { isCurrentUrl } = useCurrentUrl();
-    const { auth } = usePage().props;
+    const { auth, presentationMode } = usePage().props;
     const [menuOpen, setMenuOpen] = useState(false);
 
     return (
@@ -23,9 +25,13 @@ export function SiteHeader() {
                 <div className="flex h-[56px] items-center justify-between xl:hidden">
                     <Link
                         href="/"
-                        className="font-heading text-[18px] leading-[28px] font-extrabold tracking-[-0.45px] whitespace-nowrap text-[#133260] text-trim"
+                        onClick={() => setMenuOpen(false)}
+                        className="text-trim flex items-center gap-2 font-heading text-[20px] leading-[28px] font-extrabold tracking-[-0.45px] whitespace-nowrap text-[#133260]"
                     >
-                        Comunidad 360°
+                        <span className="flex size-8 shrink-0 items-center justify-center">
+                            <AppLogoIcon className="size-7" />
+                        </span>
+                        Cilider
                     </Link>
                     <button
                         type="button"
@@ -49,14 +55,15 @@ export function SiteHeader() {
                 >
                     <Link
                         href="/"
-                        className="hidden font-heading text-[18px] leading-[28px] font-extrabold tracking-[-0.45px] whitespace-nowrap text-[#133260] text-trim xl:absolute xl:top-[71.5px] xl:left-0 xl:block xl:-translate-y-1/2"
+                        aria-label="Cilider, ir al inicio"
+                        className="hidden items-center xl:absolute xl:top-[8px] xl:left-0 xl:flex"
                     >
-                        Comunidad 360°
+                        <BrandLogo className="h-[80px] w-auto" />
                     </Link>
 
                     <nav
                         aria-label="Navegación principal"
-                        className="flex w-full flex-col items-start xl:absolute xl:top-[66px] xl:left-[394.05px] xl:w-[358px] xl:flex-row xl:items-center xl:justify-between xl:gap-0"
+                        className="flex w-full flex-col items-start xl:absolute xl:top-[61px] xl:left-[394.05px] xl:w-[350px] xl:flex-row xl:items-center xl:justify-between xl:gap-0"
                     >
                         {nav.map((item) => {
                             const active = isCurrentUrl(item.href);
@@ -66,7 +73,8 @@ export function SiteHeader() {
                                     key={item.href}
                                     href={item.href}
                                     aria-current={active ? 'page' : undefined}
-                                    className={`relative py-[9px] font-arial text-[16px] leading-[20px] whitespace-nowrap text-trim xl:py-0 xl:text-[14px] ${
+                                    onClick={() => setMenuOpen(false)}
+                                    className={`text-trim relative py-[12px] font-arial text-[18px] leading-[24px] whitespace-nowrap xl:py-0 xl:text-[16px] ${
                                         active
                                             ? 'xl:after:content-[" "] font-extrabold text-[#133260] xl:after:absolute xl:after:top-[29px] xl:after:right-0 xl:after:left-0 xl:after:h-[2px] xl:after:bg-[#133260]'
                                             : 'font-semibold text-[#45556c]'
@@ -78,34 +86,46 @@ export function SiteHeader() {
                         })}
                     </nav>
 
-                    <div className="mt-[40px] flex w-full flex-col gap-[12px] xl:mt-0 xl:contents">
+                    {presentationMode && (
                         <Link
-                            href={auth.user ? dashboard() : login()}
-                            className="flex h-[46px] w-full items-center justify-center rounded-[8px] border border-solid border-[#cad5e2] bg-white font-arial text-[14px] leading-[20px] font-bold whitespace-nowrap text-[#0f172b] text-trim xl:absolute xl:top-[66px] xl:left-[1010px] xl:h-auto xl:w-auto xl:border-0 xl:bg-transparent xl:font-semibold xl:text-[#45556c]"
+                            href="/pre-registro"
+                            onClick={() => setMenuOpen(false)}
+                            className="mt-[32px] flex h-[50px] w-full items-center justify-center rounded-[8px] bg-[#133260] px-[18px] font-arial text-[16px] leading-[24px] font-bold text-white xl:absolute xl:top-[50px] xl:right-0 xl:mt-0 xl:h-[46px] xl:w-auto"
                         >
-                            {auth.user ? 'Ir al panel' : 'Iniciar sesión'}
+                            Quiero participar
                         </Link>
-                        {auth.user ? (
-                            <Link
-                                href={logout()}
-                                as="button"
-                                className="flex items-center justify-center rounded-[8px] bg-[#133260] px-[15px] py-[12px] xl:absolute xl:top-[55px] xl:right-0"
+                    )}
+
+                    {!presentationMode && (
+                        <div className="mt-[40px] flex w-full flex-col gap-[12px] xl:mt-0 xl:contents">
+                            <PresentationLink
+                                href={auth.user ? dashboard() : login()}
+                                className="text-trim flex h-[46px] w-full items-center justify-center rounded-[8px] border border-solid border-[#cad5e2] bg-white font-arial text-[14px] leading-[20px] font-bold whitespace-nowrap text-[#0f172b] xl:absolute xl:top-[66px] xl:left-[1010px] xl:h-auto xl:w-auto xl:border-0 xl:bg-transparent xl:font-semibold xl:text-[#45556c]"
                             >
-                                <span className="font-arial text-[12px] leading-[20px] font-bold whitespace-nowrap text-white text-trim">
-                                    Cerrar sesión
-                                </span>
-                            </Link>
-                        ) : (
-                            <Link
-                                href={register()}
-                                className="flex h-[46px] w-full items-center justify-center rounded-[8px] bg-[#133260] px-[15px] py-[12px] xl:absolute xl:top-[55px] xl:left-[1115px] xl:h-auto xl:w-auto"
-                            >
-                                <span className="font-arial text-[12px] leading-[20px] font-bold whitespace-nowrap text-white text-trim">
-                                    Registrarme
-                                </span>
-                            </Link>
-                        )}
-                    </div>
+                                {auth.user ? 'Ir al panel' : 'Iniciar sesión'}
+                            </PresentationLink>
+                            {auth.user ? (
+                                <PresentationLink
+                                    href={logout()}
+                                    as="button"
+                                    className="flex items-center justify-center rounded-[8px] bg-[#133260] px-[15px] py-[12px] font-bold text-white xl:absolute xl:top-[55px] xl:right-0"
+                                >
+                                    <span className="text-trim font-arial text-[12px] leading-[20px] font-bold whitespace-nowrap text-white">
+                                        Cerrar sesión
+                                    </span>
+                                </PresentationLink>
+                            ) : (
+                                <PresentationLink
+                                    href={register()}
+                                    className="flex h-[46px] w-full items-center justify-center rounded-[8px] bg-[#133260] px-[15px] py-[12px] font-bold text-white xl:absolute xl:top-[55px] xl:left-[1115px] xl:h-auto xl:w-auto"
+                                >
+                                    <span className="text-trim font-arial text-[12px] leading-[20px] font-bold whitespace-nowrap text-white">
+                                        Registrarme
+                                    </span>
+                                </PresentationLink>
+                            )}
+                        </div>
+                    )}
                 </div>
             </div>
 

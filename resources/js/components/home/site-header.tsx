@@ -56,7 +56,7 @@ export function SiteHeader() {
 
                     <nav
                         aria-label="Navegación principal"
-                        className="flex w-full flex-col items-start xl:absolute xl:top-[66px] xl:left-[394.05px] xl:w-[358px] xl:flex-row xl:items-center xl:justify-between xl:gap-0"
+                        className="flex w-full flex-col items-start xl:absolute xl:top-[66px] xl:left-[310px] xl:w-[490px] xl:flex-row xl:items-center xl:justify-between xl:gap-0"
                     >
                         {nav.map((item) => {
                             const active = isCurrentUrl(item.href);
@@ -81,7 +81,7 @@ export function SiteHeader() {
                     <div className="mt-[40px] flex w-full flex-col gap-[12px] xl:mt-0 xl:contents">
                         <Link
                             href={auth.user ? dashboard() : login()}
-                            className="flex h-[46px] w-full items-center justify-center rounded-[8px] border border-solid border-[#cad5e2] bg-white font-arial text-[14px] leading-[20px] font-bold whitespace-nowrap text-[#0f172b] transition-colors text-trim hover:border-[#90a1b9] hover:bg-[#f8fafc] hover:text-[#133260] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#133260] xl:absolute xl:top-[66px] xl:left-[1010px] xl:h-auto xl:w-auto xl:border-0 xl:bg-transparent xl:font-semibold xl:text-[#45556c]"
+                            className="flex h-[46px] w-full items-center justify-center rounded-[8px] border border-solid border-[#cad5e2] bg-white font-arial text-[14px] leading-[20px] font-bold whitespace-nowrap text-[#0f172b] transition-colors text-trim hover:border-[#90a1b9] hover:bg-[#f8fafc] hover:text-[#133260] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#133260] xl:absolute xl:top-[66px] xl:left-[985px] xl:h-auto xl:w-auto xl:border-0 xl:bg-transparent xl:font-semibold xl:text-[#45556c]"
                         >
                             {auth.user ? 'Ir al panel' : 'Iniciar sesión'}
                         </Link>

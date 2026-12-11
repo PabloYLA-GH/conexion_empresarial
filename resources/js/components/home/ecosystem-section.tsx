@@ -54,7 +54,7 @@ export function EcosystemSection() {
                     href="/directory"
                     arrow="arrow-directory.svg"
                     arrowClassName="h-[9.333px] w-[9.334px]"
-                    className="w-[175.333px] shrink-0 justify-between"
+                    className="w-[200px] shrink-0 justify-between"
                     textClassName="text-[14px] text-center"
                 >
                     Ver directorio completo

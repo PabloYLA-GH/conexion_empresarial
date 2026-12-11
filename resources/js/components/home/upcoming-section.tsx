@@ -1,5 +1,6 @@
 import { Glyph } from './glyph';
 import { TextLink } from './buttons';
+import { useScrollReveal } from '@/hooks/use-scroll-reveal';
 
 const upcoming = [
     {
@@ -21,8 +22,12 @@ const upcoming = [
 ];
 
 export function UpcomingSection() {
+    const revealRef = useScrollReveal<HTMLElement>();
+
     return (
         <section
+            ref={revealRef}
+            data-reveal-group="stagger"
             id="proximamente"
             className="mx-auto flex min-h-[334px] w-full max-w-[1217px] flex-col items-start gap-[35px]"
         >
@@ -63,7 +68,8 @@ export function UpcomingSection() {
                 {upcoming.map((item) => (
                     <article
                         key={item.title}
-                        className="flex min-w-px flex-col items-start rounded-[12px] border border-solid border-[#e2e8f0] bg-white pt-[23px] pr-[24px] pb-[27px] pl-[24px] lg:pr-[55px] lg:pl-[30px]"
+                        data-reveal-item
+                        className="visual-upcoming-card flex min-w-px flex-col items-start rounded-[12px] border border-solid border-[#e2e8f0] bg-white pt-[23px] pr-[24px] pb-[27px] pl-[24px] lg:pr-[55px] lg:pl-[30px]"
                     >
                         <div className="flex w-full flex-col items-start gap-[17px]">
                             <span className="flex items-center justify-center rounded-[4px] border border-solid border-[#e2e8f0] bg-[#f8fafc] px-[10px] py-[6px]">
@@ -75,7 +81,7 @@ export function UpcomingSection() {
                                 <h3 className="w-full font-heading text-[16px] leading-[24px] font-bold text-[#0f172b] text-trim">
                                     {item.title}
                                 </h3>
-                                <p className="w-full font-arial text-[12px] leading-[19.5px] text-[#45556c] text-trim">
+                                <p className="w-full font-arial text-[13px] leading-[20px] text-[#45556c] text-trim">
                                     {item.text}
                                 </p>
                             </div>

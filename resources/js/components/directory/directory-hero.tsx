@@ -3,11 +3,15 @@ import { Eyebrow } from '@/components/home/section-heading';
 export function DirectoryHero() {
     return (
         <section className="mx-auto mt-[24px] flex w-full max-w-[1216px] flex-col items-start gap-[29px] px-[18px] md:mt-[70px] md:h-[307px] md:flex-row md:items-center md:gap-[68px] md:px-0">
-            <div className="relative order-first h-[310px] w-full md:order-last md:h-full md:min-w-px md:flex-1">
+            <div className="visual-hero-media relative order-first h-[310px] w-full overflow-hidden rounded-[20px] bg-[#e2e8f0] md:order-last md:h-full md:min-w-px md:flex-1">
                 <img
                     alt="Empresarios de la comunidad compartiendo productos locales"
                     src="/images/directory/hero.png"
                     className="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
+                />
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#142743]/12 via-transparent to-white/10"
                 />
             </div>
             <div className="flex w-full min-w-px flex-1 flex-col items-start">

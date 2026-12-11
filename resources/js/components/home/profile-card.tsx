@@ -41,21 +41,23 @@ export function ProfileCard({
     const [open, setOpen] = useState(false);
 
     return (
-        <article className={`flex w-full flex-col items-start ${className}`}>
+        <article
+            className={`visual-card group flex w-full flex-col items-start rounded-[12px] bg-white ${className}`}
+        >
             <div
-                className={`relative h-[245px] w-full rounded-t-[12px] border-x border-t border-solid border-[#e2e8f0] ${
-                    profile.image ? '' : 'bg-[#e6ecf3]'
+                className={`relative h-[245px] w-full overflow-hidden rounded-t-[12px] border-x border-t border-solid border-[#e2e8f0] transition-colors duration-300 group-hover:border-[#cad5e2] ${
+                    profile.image ? 'bg-[#f8fafc]' : 'bg-[#e6ecf3]'
                 }`}
             >
                 {profile.image && (
                     <img
                         alt=""
                         src={profile.image}
-                        className="pointer-events-none absolute inset-0 size-full max-w-none rounded-t-[12px] object-cover"
+                        className="pointer-events-none absolute inset-0 size-full max-w-none object-contain p-2"
                     />
                 )}
             </div>
-            <div className="flex w-full flex-1 flex-col items-start gap-[23px] rounded-b-[12px] border-x border-b border-solid border-[#e2e8f0] bg-white p-[20px]">
+            <div className="flex w-full flex-1 flex-col items-start gap-[23px] rounded-b-[12px] border-x border-b border-solid border-[#e2e8f0] bg-white p-[20px] transition-colors duration-300 group-hover:border-[#cad5e2]">
                 <div className="flex w-full flex-col items-start gap-[11px]">
                     <h3 className="w-full font-heading text-[16px] leading-[20px] font-bold text-[#0f172b] text-trim">
                         {profile.name}
@@ -73,24 +75,24 @@ export function ProfileCard({
                             src="icon-location.svg"
                             className="size-[14px]"
                         />
-                        <span className="font-arial text-[12px] leading-[16px] whitespace-nowrap text-[#62748e] text-trim">
+                        <span className="font-arial text-[12px] leading-[16px] text-[#62748e] text-trim">
                             {profile.location}
                         </span>
                     </div>
                 </div>
-                <div className="flex w-full flex-col items-start gap-[15px]">
+                <div className="mt-auto flex w-full flex-col items-start gap-[15px]">
                     <HairLine src="divider-card.svg" />
                     <button
                         type="button"
                         onClick={() => setOpen(true)}
-                        className="flex shrink-0 cursor-pointer items-center gap-[8px]"
+                        className="group/profile flex shrink-0 cursor-pointer items-center gap-[8px] rounded-sm py-1 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#133260]"
                     >
-                        <span className="font-arial text-[12px] leading-[20px] font-bold whitespace-nowrap text-[#133260] text-trim">
+                        <span className="font-arial text-[14px] leading-[20px] font-bold whitespace-nowrap text-[#133260] text-trim group-hover/profile:underline group-hover/profile:underline-offset-4">
                             Consultar perfil
                         </span>
                         <Glyph
                             src="arrow-consultar.svg"
-                            className="size-[7.778px]"
+                            className="size-[7.778px] transition-transform duration-300 group-hover/profile:translate-x-1 motion-reduce:transform-none"
                             inset="0 0 -6.73% -6.73%"
                         />
                     </button>

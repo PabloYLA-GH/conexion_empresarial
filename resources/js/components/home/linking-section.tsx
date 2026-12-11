@@ -1,5 +1,6 @@
 import { Glyph } from './glyph';
 import { PrimaryButton } from './buttons';
+import { useScrollReveal } from '@/hooks/use-scroll-reveal';
 
 const items = [
     {
@@ -28,10 +29,14 @@ const items = [
 ];
 
 export function LinkingSection() {
+    const revealRef = useScrollReveal<HTMLElement>();
+
     return (
         <section
+            ref={revealRef}
+            data-reveal-group="stagger"
             id="vinculaciones"
-            className="mx-auto flex w-full max-w-[1217px] flex-col items-start rounded-[16px] border border-solid border-[#e2e8f0] bg-white p-[24px] lg:h-[463px] lg:p-[66px]"
+            className="mx-auto flex w-full max-w-[1217px] flex-col items-start rounded-[16px] border border-solid border-[#e2e8f0] bg-white p-[24px] shadow-[0_16px_40px_rgba(19,50,96,0.05)] lg:min-h-[463px] lg:p-[66px]"
         >
             <div className="flex w-full flex-col items-start gap-[40px] lg:flex-row lg:items-center lg:gap-[70px]">
                 <div className="flex w-full shrink-0 flex-col items-start gap-[39px] lg:w-[484px]">
@@ -73,7 +78,8 @@ export function LinkingSection() {
                     {items.map((item) => (
                         <div
                             key={item.title}
-                            className="flex min-w-px flex-col items-start gap-[12px] rounded-[12px] border border-solid border-[#e2e8f0] bg-[#f8fafc] px-[20px] py-[30px]"
+                            data-reveal-item
+                            className="visual-linking-card relative flex min-w-px flex-col items-start gap-[12px] overflow-hidden rounded-[12px] border border-solid border-[#e2e8f0] bg-[#f8fafc] px-[20px] py-[30px]"
                         >
                             <h3 className="w-full font-heading text-[14px] leading-[20px] font-bold text-[#0f172b] text-trim">
                                 {item.title}

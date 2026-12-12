@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\PreRegistration;
+use Closure;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -32,7 +33,26 @@ class PreRegistrationController extends Controller
             'social_media_url' => ['exclude_unless:registrant_type,company', 'nullable', 'url', 'max:255'],
             'review_consent' => ['exclude_unless:registrant_type,company', 'accepted'],
             'email' => ['required', 'email:rfc', 'max:255'],
-            'phone' => ['required', 'string', 'max:30'],
+            'phone' => [
+                'required',
+                'string',
+                'max:30',
+                function (string $attribute, mixed $value, Closure $fail): void {
+                    if (! is_string($value)) {
+                        return;
+                    }
+
+                    $digits = preg_replace('/\D/', '', $value) ?? '';
+
+                    if (
+                        preg_match('/^\+?[0-9](?:[0-9 .()-]*[0-9])?$/D', $value) !== 1
+                        || strlen($digits) < 10
+                        || strlen($digits) > 15
+                    ) {
+                        $fail('Escribe un teléfono válido de 10 a 15 dígitos.');
+                    }
+                },
+            ],
             'message' => ['nullable', 'string', 'max:1000'],
             'consent' => ['accepted'],
         ], [

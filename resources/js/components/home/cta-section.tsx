@@ -1,6 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import { register } from '@/routes';
 import { PresentationLink } from '@/components/presentation-link';
+import { actionButtonClass } from './buttons';
 import { FillIcon, Glyph } from './glyph';
 
 export function CtaSection() {
@@ -24,26 +25,26 @@ export function CtaSection() {
                         href={register()}
                         presentationHref="/pre-registro"
                         presentationLabel="Quiero participar"
-                        className="flex shrink-0 items-center justify-center gap-[10px] rounded-[8px] border border-solid border-white bg-white px-[25px] py-[20px] font-arial text-[16px] leading-[24px] font-bold text-[#133260]"
+                        className={`flex shrink-0 items-center justify-center gap-[10px] border border-white bg-white px-[25px] py-[20px] text-[16px] leading-[24px] text-[#133260] hover:bg-[#eef3f8] hover:shadow-[0_6px_14px_rgba(3,15,35,0.16)] focus-visible:outline-white ${actionButtonClass}`}
                     >
                         <Glyph
                             src="icon-register.svg"
                             className="h-[15.6px] w-[17.333px]"
                             inset="-5.56% -5% -5.55% -5%"
                         />
-                        <span className="text-trim font-arial text-[16px] leading-[24px] font-bold whitespace-nowrap text-[#133260]">
+                        <span className="text-trim font-heading text-[16px] leading-[24px] font-bold whitespace-nowrap text-[#133260]">
                             Registrarme ahora
                         </span>
                     </PresentationLink>
                     <Link
                         href="/directory"
-                        className="flex shrink-0 items-center justify-center gap-[10px] rounded-[8px] border border-solid border-[#4f5d72] bg-[#142743] px-[25px] py-[20px]"
+                        className={`flex shrink-0 items-center justify-center gap-[10px] border border-[#4f5d72] bg-[#142743] px-[25px] py-[20px] text-white hover:border-[#8fa4be] hover:bg-[#1b3d69] hover:shadow-[0_6px_14px_rgba(3,15,35,0.16)] focus-visible:outline-white ${actionButtonClass}`}
                     >
                         <FillIcon
                             src="icon-directory.svg"
                             className="size-[16px]"
                         />
-                        <span className="text-trim font-arial text-[16px] leading-[24px] font-bold whitespace-nowrap text-white">
+                        <span className="text-trim font-heading text-[16px] leading-[24px] font-bold whitespace-nowrap text-white">
                             Explorar directorio
                         </span>
                     </Link>

@@ -18,6 +18,9 @@ export function SiteHeader() {
     const { isCurrentUrl } = useCurrentUrl();
     const { auth, presentationMode } = usePage().props;
     const [menuOpen, setMenuOpen] = useState(false);
+    const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+    const activeIndex = nav.findIndex((item) => isCurrentUrl(item.href));
+    const indicatorIndex = hoveredIndex ?? activeIndex;
 
     return (
         <header className="relative bg-white xl:h-[96px]">
@@ -56,17 +59,38 @@ export function SiteHeader() {
                     <Link
                         href="/"
                         aria-label="Cilider, ir al inicio"
-                        className="hidden items-center xl:absolute xl:top-[8px] xl:left-0 xl:flex"
+                        className="hidden items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#133260] xl:absolute xl:top-1/2 xl:left-0 xl:flex xl:-translate-y-1/2"
                     >
                         <BrandLogo className="h-[80px] w-auto" />
                     </Link>
 
                     <nav
                         aria-label="Navegación principal"
-                        className="flex w-full flex-col items-start xl:absolute xl:top-[61px] xl:left-[394.05px] xl:w-[350px] xl:flex-row xl:items-center xl:justify-between xl:gap-0"
+                        onMouseLeave={() => setHoveredIndex(null)}
+                        onBlur={(event) => {
+                            if (
+                                !event.currentTarget.contains(
+                                    event.relatedTarget,
+                                )
+                            ) {
+                                setHoveredIndex(null);
+                            }
+                        }}
+                        className="relative flex w-full flex-col items-stretch rounded-[16px] border border-[#e2e8f0] bg-white p-2 shadow-[0_4px_14px_rgba(19,50,96,0.04)] xl:absolute xl:top-1/2 xl:left-1/2 xl:grid xl:w-[480px] xl:-translate-x-1/2 xl:-translate-y-1/2 xl:grid-cols-3 xl:gap-1 xl:rounded-[18px] xl:border-[#dbe5f0] xl:bg-[#f3f7fb] xl:p-1"
                     >
-                        {nav.map((item) => {
+                        {indicatorIndex >= 0 && (
+                            <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute top-[5px] bottom-[5px] left-[5px] hidden rounded-[14px] bg-[#133260] shadow-[0_2px_8px_rgba(19,50,96,0.18)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none xl:block"
+                                style={{
+                                    width: 'calc((100% - 18px) / 3)',
+                                    transform: `translateX(${indicatorIndex * 100}%) translateX(${indicatorIndex * 4}px)`,
+                                }}
+                            />
+                        )}
+                        {nav.map((item, index) => {
                             const active = isCurrentUrl(item.href);
+                            const selected = index === indicatorIndex;
 
                             return (
                                 <Link
@@ -74,10 +98,18 @@ export function SiteHeader() {
                                     href={item.href}
                                     aria-current={active ? 'page' : undefined}
                                     onClick={() => setMenuOpen(false)}
-                                    className={`text-trim relative py-[12px] font-arial text-[18px] leading-[24px] whitespace-nowrap xl:py-0 xl:text-[16px] ${
+                                    onMouseEnter={() => setHoveredIndex(index)}
+                                    onFocus={() => setHoveredIndex(index)}
+                                    className={`relative z-10 flex min-h-[44px] items-center rounded-[12px] px-4 font-heading text-[16px] leading-[24px] whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#133260] motion-reduce:transition-none xl:min-h-[40px] xl:justify-center xl:rounded-[14px] xl:px-2 xl:text-[15px] ${
                                         active
-                                            ? 'xl:after:content-[" "] font-extrabold text-[#133260] xl:after:absolute xl:after:top-[29px] xl:after:right-0 xl:after:left-0 xl:after:h-[2px] xl:after:bg-[#133260]'
-                                            : 'font-semibold text-[#45556c]'
+                                            ? 'bg-[#133260] font-bold text-white xl:bg-transparent'
+                                            : 'font-semibold text-[#45556c] hover:bg-[#f3f7fb] hover:text-[#133260] xl:hover:bg-transparent'
+                                    } ${
+                                        selected
+                                            ? 'xl:text-white xl:hover:text-white'
+                                            : active
+                                              ? 'xl:text-[#133260]'
+                                              : ''
                                     }`}
                                 >
                                     {item.label}
@@ -90,7 +122,7 @@ export function SiteHeader() {
                         <Link
                             href="/pre-registro"
                             onClick={() => setMenuOpen(false)}
-                            className="mt-[32px] flex h-[50px] w-full items-center justify-center rounded-[8px] bg-[#133260] px-[18px] font-arial text-[16px] leading-[24px] font-bold text-white xl:absolute xl:top-[50px] xl:right-0 xl:mt-0 xl:h-[46px] xl:w-auto"
+                            className="mt-[32px] flex h-[50px] w-full items-center justify-center rounded-[8px] bg-[#133260] px-[18px] font-heading text-[16px] leading-[24px] font-bold text-white transition-[background-color,box-shadow] duration-200 hover:bg-[#142743] hover:shadow-[0_6px_14px_rgba(19,50,96,0.14)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#133260] motion-reduce:transition-none xl:absolute xl:top-1/2 xl:right-0 xl:mt-0 xl:h-[46px] xl:w-auto xl:-translate-y-1/2"
                         >
                             Quiero participar
                         </Link>

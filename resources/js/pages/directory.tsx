@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Head, Link, usePage } from '@inertiajs/react';
 import { DirectoryFilters } from '@/components/directory/directory-filters';
 import { DirectoryHero } from '@/components/directory/directory-hero';
+import { actionButtonClass } from '@/components/home/buttons';
 import { FillIcon, Glyph } from '@/components/home/glyph';
 import { ProfileCard } from '@/components/home/profile-card';
 import { PresentationLink } from '@/components/presentation-link';
@@ -77,7 +78,7 @@ export default function Directorio() {
                                         onClick={() =>
                                             setFilters(initialDirectoryFilters)
                                         }
-                                        className="font-arial text-sm font-bold text-[#133260] underline"
+                                        className="rounded-[8px] font-heading text-sm font-bold text-[#133260] underline transition-colors duration-200 hover:text-[#142743] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#133260]"
                                     >
                                         Limpiar filtros
                                     </button>
@@ -98,13 +99,13 @@ export default function Directorio() {
                                 <div className="flex w-full flex-col gap-[9px]">
                                     <Link
                                         href={directory()}
-                                        className="flex w-full items-center justify-center gap-[10px] rounded-[8px] border border-solid border-[#4f5d72] bg-[#142743] px-[25px] py-[20px]"
+                                        className={`flex w-full items-center justify-center gap-[10px] border border-[#4f5d72] bg-[#142743] px-[25px] py-[20px] text-white hover:border-[#8fa4be] hover:bg-[#1b3d69] hover:shadow-[0_6px_14px_rgba(3,15,35,0.16)] focus-visible:outline-white ${actionButtonClass}`}
                                     >
                                         <FillIcon
                                             src="icon-directory.svg"
                                             className="size-[16px]"
                                         />
-                                        <span className="text-trim font-arial text-[14px] leading-[20px] font-bold whitespace-nowrap text-white">
+                                        <span className="text-trim font-heading text-[14px] leading-[20px] font-bold whitespace-nowrap text-white">
                                             Explorar directorio
                                         </span>
                                     </Link>
@@ -112,14 +113,14 @@ export default function Directorio() {
                                         href={register()}
                                         presentationHref="/pre-registro"
                                         presentationLabel="Quiero participar"
-                                        className="flex w-full items-center justify-center gap-[10px] rounded-[8px] border border-solid border-white bg-white px-[25px] py-[20px] font-bold text-[#133260]"
+                                        className={`flex w-full items-center justify-center gap-[10px] border border-white bg-white px-[25px] py-[20px] text-[#133260] hover:bg-[#eef3f8] hover:shadow-[0_6px_14px_rgba(3,15,35,0.16)] focus-visible:outline-white ${actionButtonClass}`}
                                     >
                                         <Glyph
                                             src="icon-register.svg"
                                             className="h-[15.6px] w-[17.333px]"
                                             inset="-5.56% -5% -5.55% -5%"
                                         />
-                                        <span className="text-trim font-arial text-[14px] leading-[20px] font-bold whitespace-nowrap text-[#133260]">
+                                        <span className="text-trim font-heading text-[14px] leading-[20px] font-bold whitespace-nowrap text-[#133260]">
                                             Registrarme ahora
                                         </span>
                                     </PresentationLink>

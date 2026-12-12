@@ -91,11 +91,11 @@ function DropdownField({
                         setActive(selectedIndex);
                         setOpen((current) => !current);
                     }}
-                    className={`h-full cursor-pointer justify-between text-left ${controlClass} ${
+                    className={`h-full cursor-pointer justify-between text-left transition-colors duration-200 hover:border-[#133260] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133260] motion-reduce:transition-none ${controlClass} ${
                         open ? 'border-[#0f172b]' : 'border-[#cad5e2]'
                     }`}
                 >
-                    <span className="truncate font-arial text-[15px] text-[#314158]">
+                    <span className="truncate font-heading text-[15px] text-[#314158]">
                         {value || placeholder}
                     </span>
                     <Glyph
@@ -157,8 +157,8 @@ export function DirectoryFilters({
         >
             <div className="flex min-w-px flex-1 flex-col items-start gap-[24px]">
                 <div className="flex w-full flex-col items-center gap-[14px]">
-                    <div className="flex w-full items-center gap-[35px]">
-                        <div className="flex min-w-px flex-1 items-center gap-[8px]">
+                    <div className="flex w-full flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-[8px]">
                             <FillIcon
                                 src="icon-filters.svg"
                                 className="size-[16px]"
@@ -170,14 +170,14 @@ export function DirectoryFilters({
                         <button
                             type="button"
                             onClick={() => onChange(initialDirectoryFilters)}
-                            className="flex shrink-0 cursor-pointer items-center gap-[4px]"
+                            className="group ml-auto flex shrink-0 cursor-pointer items-center gap-[4px] rounded-[8px] font-heading transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133260] motion-reduce:transition-none"
                         >
                             <Glyph
                                 src="icon-reset.svg"
                                 className="size-[9px]"
                                 inset="-5.56%"
                             />
-                            <span className="text-trim font-arial text-[14px] leading-[20px] whitespace-nowrap text-[#62748e]">
+                            <span className="text-trim font-heading text-[14px] leading-[20px] whitespace-nowrap text-[#62748e] group-hover:text-[#133260]">
                                 Limpiar
                             </span>
                         </button>

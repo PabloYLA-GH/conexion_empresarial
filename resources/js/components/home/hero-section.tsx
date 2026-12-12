@@ -1,18 +1,16 @@
 import { register } from '@/routes';
-import { IMG } from './glyph';
+import { HeroImageFrame, IMG } from './glyph';
 import { OutlineButton, PrimaryButton } from './buttons';
 import { Eyebrow } from './section-heading';
 
 export function HeroSection() {
     return (
         <section className="mx-auto mt-[24px] flex w-full max-w-[1216px] flex-col items-start gap-[29px] px-[18px] md:mt-[70px] md:h-[371px] md:flex-row md:items-center md:gap-[68px] md:px-0">
-            <div className="relative order-first h-[250px] w-full md:order-last md:h-full md:min-w-px md:flex-1">
-                <img
-                    alt="Personas de la comunidad trabajando en equipo en un espacio de coworking"
-                    src={`${IMG}/hero.jpg`}
-                    className="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
-                />
-            </div>
+            <HeroImageFrame
+                alt="Personas de la comunidad trabajando en equipo en un espacio de coworking"
+                src={`${IMG}/hero.jpg`}
+                className="order-first h-[250px] w-full md:order-last md:h-full md:min-w-px md:flex-1"
+            />
             <div className="flex w-full flex-col items-start gap-[47px] md:min-w-px md:flex-1">
                 <div className="flex w-full flex-col items-start gap-[28px]">
                     <Eyebrow>Ecosistema digital de vinculación</Eyebrow>

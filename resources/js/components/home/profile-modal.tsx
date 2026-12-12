@@ -1,5 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
-import { Heart, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { Heart, Mail, MapPin, Phone } from 'lucide-react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Company } from '@/data/companies';
@@ -82,7 +82,7 @@ export function ProfileModal({
                                         aria-label="Marcar como favorito"
                                         aria-pressed={favorite}
                                         onClick={() => setFavorite((v) => !v)}
-                                        className="flex size-[40px] cursor-pointer items-center justify-center rounded-full border border-solid border-[#cad5e2] bg-white text-[#62748e]"
+                                        className="flex size-[40px] cursor-pointer items-center justify-center rounded-full border border-[#cad5e2] bg-white text-[#62748e] transition-[border-color,color,box-shadow] duration-200 hover:border-[#133260] hover:text-[#133260] hover:shadow-[0_4px_10px_rgba(19,50,96,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133260] motion-reduce:transition-none"
                                     >
                                         <Heart
                                             size={16}
@@ -93,20 +93,6 @@ export function ProfileModal({
                                                     : 'none'
                                             }
                                         />
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className="flex min-h-[40px] cursor-pointer items-center gap-[8px] rounded-[8px] bg-[#133260] px-[12px]"
-                                    >
-                                        <Send
-                                            aria-hidden
-                                            size={14}
-                                            strokeWidth={1.75}
-                                            className="text-white"
-                                        />
-                                        <span className="text-trim font-arial text-[14px] leading-[20px] font-bold whitespace-nowrap text-white">
-                                            Solicitar contacto
-                                        </span>
                                     </button>
                                 </div>
                             </div>

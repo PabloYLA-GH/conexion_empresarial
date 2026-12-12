@@ -107,6 +107,37 @@ class PreRegistrationTest extends TestCase
         ]);
     }
 
+    public function test_phone_rejects_letters_and_incomplete_numbers(): void
+    {
+        foreach (['texto', '12345', '1234567890123456'] as $phone) {
+            $this->post('/pre-registro', [
+                'registrant_type' => 'person',
+                'contact_name' => 'Luis Pérez',
+                'email' => 'luis@ejemplo.com',
+                'phone' => $phone,
+                'consent' => true,
+            ])->assertInvalid(['phone']);
+        }
+
+        $this->assertDatabaseCount('pre_registrations', 0);
+    }
+
+    public function test_phone_accepts_country_code_and_separators(): void
+    {
+        $this->post('/pre-registro', [
+            'registrant_type' => 'person',
+            'contact_name' => 'Luis Pérez',
+            'email' => 'luis@ejemplo.com',
+            'phone' => '+52 (33) 1234-5678',
+            'consent' => true,
+        ])->assertRedirect('/pre-registro');
+
+        $this->assertDatabaseHas('pre_registrations', [
+            'email' => 'luis@ejemplo.com',
+            'phone' => '+52 (33) 1234-5678',
+        ]);
+    }
+
     public function test_company_details_and_review_consent_are_required(): void
     {
         $this->post('/pre-registro', [

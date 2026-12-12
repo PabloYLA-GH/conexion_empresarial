@@ -2,6 +2,32 @@ import type { CSSProperties } from 'react';
 
 export const IMG = '/images/home';
 
+export function HeroImageFrame({
+    src,
+    alt,
+    className,
+}: {
+    src: string;
+    alt: string;
+    className: string;
+}) {
+    return (
+        <div className={`relative isolate ${className}`}>
+            <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[2px] translate-x-[10px] -translate-y-[10px] rotate-[2deg] rounded-[18px] border border-[#cad5e2] bg-white shadow-[0_12px_24px_rgba(19,50,96,0.1)]"
+            />
+            <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[2px] translate-x-[5px] -translate-y-[5px] -rotate-[1deg] rounded-[18px] border border-[#dbe5ee] bg-white"
+            />
+            <div className="relative size-full overflow-hidden rounded-[16px] border-[7px] border-white bg-white shadow-[0_16px_32px_rgba(19,50,96,0.12)]">
+                <img alt={alt} src={src} className="size-full object-cover" />
+            </div>
+        </div>
+    );
+}
+
 type Props = {
     /** Nombre del archivo dentro de public/images/home. */
     src: string;

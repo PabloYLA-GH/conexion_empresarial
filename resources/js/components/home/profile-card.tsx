@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import type { Company } from '@/data/companies';
-import { FillIcon, Glyph, HairLine } from './glyph';
+import { actionButtonClass } from './buttons';
+import { FillIcon, HairLine } from './glyph';
 import { ProfileModal } from './profile-modal';
 
 export function ProfileCard({
@@ -55,15 +57,16 @@ export function ProfileCard({
                     <button
                         type="button"
                         onClick={() => setOpen(true)}
-                        className="flex min-h-[40px] shrink-0 cursor-pointer items-center gap-[8px]"
+                        className={`group flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 bg-[#133260] px-4 text-white hover:bg-[#142743] hover:shadow-[0_6px_14px_rgba(19,50,96,0.14)] focus-visible:outline-[#133260] ${actionButtonClass}`}
                     >
-                        <span className="text-trim font-arial text-[15px] leading-[22px] font-bold whitespace-nowrap text-[#133260]">
+                        <span className="text-trim text-[15px] leading-[22px] whitespace-nowrap">
                             Consultar perfil
                         </span>
-                        <Glyph
-                            src="arrow-consultar.svg"
-                            className="size-[10px]"
-                            inset="0 0 -6.73% -6.73%"
+                        <ArrowUpRight
+                            aria-hidden="true"
+                            size={16}
+                            strokeWidth={1.75}
+                            className="transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none"
                         />
                     </button>
                 </div>

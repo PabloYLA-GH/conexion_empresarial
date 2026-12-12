@@ -2,6 +2,7 @@ import { Compass, UserPlus } from 'lucide-react';
 import { usePage } from '@inertiajs/react';
 import { register } from '@/routes';
 import { PresentationLink } from '@/components/presentation-link';
+import { actionButtonClass } from '@/components/home/buttons';
 
 export function ProximamenteCta() {
     const { presentationMode } = usePage().props;
@@ -22,7 +23,7 @@ export function ProximamenteCta() {
                 <div className="flex w-full flex-col gap-[9px]">
                     <a
                         href="/directory"
-                        className="flex w-full items-center justify-center gap-[10px] rounded-[8px] border border-solid border-[#4f5d72] bg-[#142743] px-[25px] py-[20px]"
+                        className={`flex w-full items-center justify-center gap-[10px] border border-[#4f5d72] bg-[#142743] px-[25px] py-[20px] text-white hover:border-[#8fa4be] hover:bg-[#1b3d69] hover:shadow-[0_6px_14px_rgba(3,15,35,0.16)] focus-visible:outline-white ${actionButtonClass}`}
                     >
                         <Compass
                             aria-hidden
@@ -30,7 +31,7 @@ export function ProximamenteCta() {
                             strokeWidth={1.75}
                             className="text-white"
                         />
-                        <span className="text-trim font-arial text-[16px] leading-[24px] font-bold whitespace-nowrap text-white">
+                        <span className="text-trim font-heading text-[16px] leading-[24px] font-bold whitespace-nowrap text-white">
                             Explorar directorio
                         </span>
                     </a>
@@ -38,7 +39,7 @@ export function ProximamenteCta() {
                         href={register().url}
                         presentationHref="/pre-registro"
                         presentationLabel="Quiero participar"
-                        className="flex w-full items-center justify-center gap-[10px] rounded-[8px] border border-solid border-white bg-white px-[25px] py-[20px] font-arial text-[16px] leading-[24px] font-bold text-[#133260]"
+                        className={`flex w-full items-center justify-center gap-[10px] border border-white bg-white px-[25px] py-[20px] text-[16px] leading-[24px] text-[#133260] hover:bg-[#eef3f8] hover:shadow-[0_6px_14px_rgba(3,15,35,0.16)] focus-visible:outline-white ${actionButtonClass}`}
                     >
                         <UserPlus
                             aria-hidden
@@ -46,7 +47,7 @@ export function ProximamenteCta() {
                             strokeWidth={1.75}
                             className="text-[#133260]"
                         />
-                        <span className="text-trim font-arial text-[16px] leading-[24px] font-bold whitespace-nowrap text-[#133260]">
+                        <span className="text-trim font-heading text-[16px] leading-[24px] font-bold whitespace-nowrap text-[#133260]">
                             Registrarme ahora
                         </span>
                     </PresentationLink>
@@ -69,7 +70,7 @@ export function ProximamenteCta() {
                 <div className="flex w-full shrink-0 flex-col gap-[10px] sm:w-auto sm:flex-row sm:items-center">
                     <a
                         href="/directory"
-                        className="flex h-[56px] w-full items-center justify-center gap-[10px] rounded-[8px] border border-solid border-[#4f5d72] bg-[#142743] sm:w-[190px]"
+                        className={`flex h-[56px] w-full items-center justify-center gap-[10px] border border-[#4f5d72] bg-[#142743] text-white hover:border-[#8fa4be] hover:bg-[#1b3d69] hover:shadow-[0_6px_14px_rgba(3,15,35,0.16)] focus-visible:outline-white sm:w-[190px] ${actionButtonClass}`}
                     >
                         <Compass
                             aria-hidden
@@ -77,7 +78,7 @@ export function ProximamenteCta() {
                             strokeWidth={1.75}
                             className="text-white"
                         />
-                        <span className="text-trim font-arial text-[16px] leading-[24px] font-bold whitespace-nowrap text-white">
+                        <span className="text-trim font-heading text-[16px] leading-[24px] font-bold whitespace-nowrap text-white">
                             Explorar directorio
                         </span>
                     </a>
@@ -85,7 +86,7 @@ export function ProximamenteCta() {
                         href={register().url}
                         presentationHref="/pre-registro"
                         presentationLabel="Quiero participar"
-                        className="flex h-[56px] w-full items-center justify-center gap-[10px] rounded-[8px] border border-solid border-white bg-white font-arial text-[16px] leading-[24px] font-bold text-[#133260] sm:w-[190px]"
+                        className={`flex h-[56px] w-full items-center justify-center gap-[10px] border border-white bg-white text-[16px] leading-[24px] text-[#133260] hover:bg-[#eef3f8] hover:shadow-[0_6px_14px_rgba(3,15,35,0.16)] focus-visible:outline-white sm:w-[190px] ${actionButtonClass}`}
                     >
                         <UserPlus
                             aria-hidden
@@ -93,7 +94,7 @@ export function ProximamenteCta() {
                             strokeWidth={1.75}
                             className="text-[#133260]"
                         />
-                        <span className="text-trim font-arial text-[16px] leading-[24px] font-bold whitespace-nowrap text-[#133260]">
+                        <span className="text-trim font-heading text-[16px] leading-[24px] font-bold whitespace-nowrap text-[#133260]">
                             Registrarme ahora
                         </span>
                     </PresentationLink>

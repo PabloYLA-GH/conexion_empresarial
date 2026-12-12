@@ -2,6 +2,7 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import { Check } from 'lucide-react';
 import type { FormEvent } from 'react';
 import InputError from '@/components/input-error';
+import { actionButtonClass } from '@/components/home/buttons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
@@ -147,11 +148,11 @@ export default function PreRegistro({ submitted }: { submitted: boolean }) {
                                                 type,
                                             )
                                         }
-                                        className={
+                                        className={`${actionButtonClass} min-h-12 px-4 text-[16px] focus-visible:outline-[#133260] ${
                                             form.data.registrant_type === type
-                                                ? 'min-h-12 rounded-[8px] bg-[#133260] px-4 font-arial text-[16px] font-bold text-white'
-                                                : 'min-h-12 rounded-[8px] bg-[#f1f5f9] px-4 font-arial text-[16px] font-bold text-[#314158]'
-                                        }
+                                                ? 'bg-[#133260] text-white hover:bg-[#142743] hover:shadow-[0_6px_14px_rgba(19,50,96,0.14)]'
+                                                : 'bg-[#f1f5f9] text-[#314158] hover:bg-[#e4edf6]'
+                                        }`}
                                     >
                                         {title}
                                     </button>
@@ -219,6 +220,7 @@ export default function PreRegistro({ submitted }: { submitted: boolean }) {
                                     name="phone"
                                     type="tel"
                                     autoComplete="tel"
+                                    placeholder="Ej. 33 1234 5678"
                                     value={form.data.phone}
                                     onChange={(event) =>
                                         form.setData(
@@ -604,7 +606,7 @@ export default function PreRegistro({ submitted }: { submitted: boolean }) {
                             <Button
                                 type="submit"
                                 disabled={form.processing}
-                                className="min-h-12 rounded-[8px] bg-[#133260] px-6 font-arial text-[16px] font-bold text-white hover:bg-[#1c4c88]"
+                                className={`${actionButtonClass} min-h-12 bg-[#133260] px-6 text-[16px] text-white hover:bg-[#142743] hover:shadow-[0_6px_14px_rgba(19,50,96,0.14)] focus-visible:outline-[#133260]`}
                             >
                                 {form.processing && <Spinner />}
                                 Enviar pre-registro

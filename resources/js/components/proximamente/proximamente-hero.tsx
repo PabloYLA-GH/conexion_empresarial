@@ -7,7 +7,7 @@ export function ProximamenteHero() {
             <div className="flex w-[801px] max-w-full flex-col items-start gap-[14px]">
                 <h1 className="font-heading text-trim w-full text-[50px] leading-[60.48px] font-extrabold tracking-[-1.4px] text-[#020618] md:text-[56px] md:leading-[59px]">
                     Un ecosistema que sigue
-                    <br className="hidden md:inline" />
+                    <br />
                     creciendo.
                 </h1>
                 <p className="font-arial w-full text-[18px] leading-[29.25px] text-[#45556c] md:leading-[28px]">

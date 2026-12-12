@@ -12,8 +12,8 @@ export default function BrandLogo({
             {...props}
             src={BRAND_LOGO_SRC}
             alt={alt}
-            width={3300}
-            height={2700}
+            width={1269}
+            height={1240}
             className={`object-contain ${className}`}
         />
     );

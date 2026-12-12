@@ -3,7 +3,9 @@ import { companies } from '@/data/companies';
 import { ProfileCard } from './profile-card';
 import { SectionHeading } from './section-heading';
 
-const featuredCompanies = companies.filter((company) => company.featured);
+const featuredCompanies = companies
+    .filter((company) => company.featured)
+    .slice(0, 6);
 
 export function FeaturedProfilesSection() {
     return (

@@ -20,6 +20,23 @@ class PreRegistrationController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        if ($request->input('registrant_type') === 'company') {
+            foreach (['website_url', 'social_media_url'] as $field) {
+                $url = $request->input($field);
+
+                if (! is_string($url) || trim($url) === '') {
+                    continue;
+                }
+
+                $url = trim($url);
+                $request->merge([
+                    $field => preg_match('/^https?:\/\//i', $url) === 1
+                        ? $url
+                        : 'https://'.$url,
+                ]);
+            }
+        }
+
         $validated = $request->validate([
             'registrant_type' => ['required', Rule::in(['person', 'company'])],
             'contact_name' => ['required', 'string', 'max:120'],
@@ -29,8 +46,34 @@ class PreRegistrationController extends Controller
             'company_description' => ['exclude_unless:registrant_type,company', 'required', 'string', 'max:2000'],
             'collaboration_interests' => ['exclude_unless:registrant_type,company', 'required', 'array', 'min:1', 'max:5'],
             'collaboration_interests.*' => ['exclude_unless:registrant_type,company', 'string', Rule::in(self::COLLABORATION_INTERESTS), 'distinct'],
-            'website_url' => ['exclude_unless:registrant_type,company', 'nullable', 'url', 'max:255'],
-            'social_media_url' => ['exclude_unless:registrant_type,company', 'nullable', 'url', 'max:255'],
+            'website_url' => [
+                'exclude_unless:registrant_type,company',
+                'nullable',
+                'bail',
+                'url:http,https',
+                'max:255',
+                function (string $attribute, mixed $value, Closure $fail): void {
+                    $host = is_string($value) ? parse_url($value, PHP_URL_HOST) : null;
+
+                    if (! is_string($host) || ! str_contains($host, '.')) {
+                        $fail('Escribe un sitio web válido, por ejemplo miempresa.com.');
+                    }
+                },
+            ],
+            'social_media_url' => [
+                'exclude_unless:registrant_type,company',
+                'nullable',
+                'bail',
+                'url:http,https',
+                'max:255',
+                function (string $attribute, mixed $value, Closure $fail): void {
+                    $host = is_string($value) ? parse_url($value, PHP_URL_HOST) : null;
+
+                    if (! is_string($host) || ! str_contains($host, '.')) {
+                        $fail('Escribe un enlace a red social válido, por ejemplo instagram.com/miempresa.');
+                    }
+                },
+            ],
             'review_consent' => ['exclude_unless:registrant_type,company', 'accepted'],
             'email' => ['required', 'email:rfc', 'max:255'],
             'phone' => [
@@ -64,6 +107,8 @@ class PreRegistrationController extends Controller
             'collaboration_interests.max' => 'Selecciona hasta cinco intereses de colaboración.',
             'collaboration_interests.*.in' => 'Selecciona intereses de colaboración válidos.',
             'email' => 'Escribe un correo electrónico válido.',
+            'website_url.url' => 'Escribe un sitio web válido, por ejemplo miempresa.com.',
+            'social_media_url.url' => 'Escribe un enlace a red social válido, por ejemplo instagram.com/miempresa.',
             'url' => 'Escribe una dirección web válida, incluyendo http:// o https://.',
             'in' => 'Selecciona un tipo de interesado válido.',
             'string' => 'El campo :attribute debe ser texto.',

@@ -18,6 +18,14 @@ const upcoming = [
         title: 'Programas y apoyos',
         text: 'Información sobre convocatorias, programas gubernamentales y apoyos para empresas y emprendedores.',
     },
+    {
+        title: 'Vinculación empresarial',
+        text: 'La mejor manera de conectar empresas, impulsar alianzas estratégicas y abrir nuevas oportunidades de colaboración.',
+    },
+    {
+        title: 'Chats empresariales',
+        text: 'Conversaciones directas entre empresas para compartir ideas, resolver dudas y dar seguimiento a nuevas oportunidades.',
+    },
 ];
 
 export function UpcomingSection() {
@@ -59,7 +67,7 @@ export function UpcomingSection() {
                 </TextLink>
             </div>
 
-            <div className="grid w-full grid-cols-1 gap-[16px] sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid w-full grid-cols-1 gap-[16px] sm:grid-cols-2 lg:grid-cols-3">
                 {upcoming.map((item) => (
                     <article
                         key={item.title}

@@ -4,29 +4,24 @@ import { SectionHeading } from './section-heading';
 
 const profiles = [
     {
-        title: 'Empresarios y empresas',
-        text: 'Empresas consolidadas, talleres industriales y comercios listos para establecer alianzas y proveeduría.',
-        image: 'ecosistema-empresarios.png',
+        title: 'Profesionales de la Salud',
+        text: 'Especialistas, médicos, terapeutas y emprendedores dedicados al cuidado físico, mental y al bienestar integral.',
+        image: 'ecosistema-salud.png',
     },
     {
-        title: 'Profesionistas',
-        text: 'Especialistas en consultoría, derecho, contabilidad, arquitectura, tecnología y servicios técnicos.',
-        image: 'ecosistema-profesionistas.png',
+        title: 'Talento Tech y Desarrollo',
+        text: 'Desarrolladores, ingenieros y creadores de soluciones digitales que impulsan la innovación y la transformación tecnológica.',
+        image: 'ecosistema-talento-tech.jpg',
     },
     {
-        title: 'Emprendedores',
-        text: 'Proyectos emergentes con propuestas frescas en diseño, tecnología, servicios y comercio.',
-        image: 'ecosistema-emprendedores.png',
+        title: 'Deportistas',
+        text: 'Atletas, entrenadores, gestores y marcas enfocadas en el rendimiento físico, la actividad deportiva y la salud activa.',
+        image: 'ecosistema-deportistas.png',
     },
     {
-        title: 'Productores',
-        text: 'Productores locales, agroindustria y talleres artesanales orientados al abastecimiento directo.',
-        image: 'ecosistema-productores.png',
-    },
-    {
-        title: 'Organizaciones',
-        text: 'Asociaciones civiles, cámaras, colectivos y redes comunitarias de impacto social y económico.',
-        image: 'ecosistema-organizaciones.png',
+        title: 'Energía y Sostenibilidad',
+        text: 'Especialistas, consultores y empresas que desarrollan tecnologías limpias y soluciones para un futuro más sustentable.',
+        image: 'ecosistema-sostenibilidad.png',
     },
 ];
 
@@ -56,7 +51,7 @@ export function EcosystemSection() {
                 </TextLink>
             </div>
 
-            <div className="grid grid-cols-1 items-start gap-[18px] sm:grid-cols-2 lg:grid-cols-5">
+            <div className="grid grid-cols-1 items-start gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
                 {profiles.map((profile) => (
                     <article key={profile.title} className="flex flex-col">
                         <div className="relative h-[172px] w-full rounded-t-[12px] border-x border-t border-solid border-[#e2e8f0]">
@@ -78,7 +73,7 @@ export function EcosystemSection() {
                             <div className="flex w-full flex-col items-start gap-[12px]">
                                 <HairLine src="divider-card-small.svg" />
                                 <TextLink
-                                    href="#directorio"
+                                    href="/directory"
                                     arrow="arrow-explorar.svg"
                                 >
                                     Explorar

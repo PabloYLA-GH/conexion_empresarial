@@ -15,7 +15,7 @@ export function SiteFooter() {
             <div className="mx-auto flex w-full max-w-[1216px] flex-col items-start gap-12 px-4 sm:grid sm:grid-cols-2 xl:flex xl:flex-row xl:gap-[58px] xl:pr-0 xl:pl-[2px]">
                 <div className="flex w-full min-w-0 flex-col items-start gap-[78px] xl:w-[307.96px] xl:shrink-0">
                     <div className="flex w-full flex-col items-start gap-[25px] xl:w-[268px]">
-                        <BrandLogo className="h-[90px] w-auto max-w-full" />
+                        <BrandLogo className="h-[104px] w-auto max-w-full brightness-0 invert" />
                         <p className="text-trim font-arial text-[14px] leading-[22.75px] text-[#90a1b9]">
                             Conectamos personas, negocios y
                             <br />

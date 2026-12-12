@@ -439,9 +439,9 @@ export default function PreRegistro({ submitted }: { submitted: boolean }) {
                                         <Input
                                             id="website-url"
                                             name="website_url"
-                                            type="url"
+                                            type="text"
                                             inputMode="url"
-                                            placeholder="https://miempresa.com"
+                                            placeholder="miempresa.com"
                                             value={form.data.website_url}
                                             onChange={(event) =>
                                                 form.setData(
@@ -470,9 +470,9 @@ export default function PreRegistro({ submitted }: { submitted: boolean }) {
                                         <Input
                                             id="social-media-url"
                                             name="social_media_url"
-                                            type="url"
+                                            type="text"
                                             inputMode="url"
-                                            placeholder="https://instagram.com/miempresa"
+                                            placeholder="instagram.com/miempresa"
                                             value={form.data.social_media_url}
                                             onChange={(event) =>
                                                 form.setData(

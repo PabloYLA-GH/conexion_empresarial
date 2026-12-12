@@ -107,6 +107,30 @@ class PreRegistrationTest extends TestCase
         ]);
     }
 
+    public function test_company_links_without_protocol_are_accepted_and_saved_as_https(): void
+    {
+        $this->post('/pre-registro', [
+            'registrant_type' => 'company',
+            'contact_name' => 'Ana López',
+            'company_name' => 'Empresa Ejemplo',
+            'business_sector' => 'Servicios profesionales',
+            'company_location' => 'Guadalajara, Jalisco',
+            'company_description' => 'Ofrecemos soluciones para negocios locales.',
+            'collaboration_interests' => ['strategic_alliances'],
+            'website_url' => 'empresa-ejemplo.com',
+            'social_media_url' => 'instagram.com/empresa-ejemplo',
+            'review_consent' => true,
+            'email' => 'ana@ejemplo.com',
+            'phone' => '3331234567',
+            'consent' => true,
+        ])->assertRedirect('/pre-registro');
+
+        $this->assertDatabaseHas('pre_registrations', [
+            'website_url' => 'https://empresa-ejemplo.com',
+            'social_media_url' => 'https://instagram.com/empresa-ejemplo',
+        ]);
+    }
+
     public function test_phone_rejects_letters_and_incomplete_numbers(): void
     {
         foreach (['texto', '12345', '1234567890123456'] as $phone) {

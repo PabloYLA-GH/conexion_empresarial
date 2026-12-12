@@ -61,7 +61,9 @@ export function SiteHeader() {
                         aria-label="Cilider, ir al inicio"
                         className="hidden items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#133260] xl:absolute xl:top-1/2 xl:left-0 xl:flex xl:-translate-y-1/2"
                     >
-                        <BrandLogo className="h-[80px] w-auto" />
+                        <span className="flex h-[56px] w-[92px] items-start justify-center overflow-hidden">
+                            <BrandLogo className="h-[88px] w-auto" />
+                        </span>
                     </Link>
 
                     <nav

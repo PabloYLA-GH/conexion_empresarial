@@ -18,13 +18,6 @@ export default function TerminosDeUso() {
                         directorio y pre-registro de personas interesadas.
                     </p>
 
-                    <div className="font-arial mt-8 rounded-[8px] border border-[#cad5e2] bg-[#f8fafc] p-4 text-sm leading-6 text-[#314158]">
-                        <strong>Versión preliminar.</strong> Estos términos
-                        deben revisarse cuando se confirme la identidad legal
-                        del operador y antes de habilitar nuevas funciones o
-                        servicios.
-                    </div>
-
                     <div className="font-arial mt-8 space-y-8 text-[15px] leading-7 text-[#45556c]">
                         <section>
                             <h2 className="font-heading mb-3 text-xl font-extrabold text-[#133260]">

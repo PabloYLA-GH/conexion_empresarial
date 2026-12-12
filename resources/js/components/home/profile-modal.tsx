@@ -1,5 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
-import { Heart, Mail, MapPin, Phone } from 'lucide-react';
+import { Heart, Mail, MapPin, Phone, X } from 'lucide-react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Company } from '@/data/companies';
@@ -47,6 +47,12 @@ export function ProfileModal({
                         }}
                         className="relative mx-auto mt-[184px] mb-[40px] flex w-[719px] max-w-[calc(100%-32px)] flex-col items-center gap-[29px] rounded-[16px] border border-solid border-[#e2e8f0] bg-white px-[38px] py-[40px] outline-none"
                     >
+                        <Dialog.Close
+                            aria-label={`Cerrar perfil de ${profile.name}`}
+                            className="absolute top-3 right-3 flex size-11 items-center justify-center rounded-[8px] text-[#45556c] hover:bg-[#f8fafc] hover:text-[#133260] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133260] sm:hidden"
+                        >
+                            <X aria-hidden="true" size={22} strokeWidth={1.75} />
+                        </Dialog.Close>
                         <header className="flex w-full flex-col items-start gap-[20px] sm:flex-row sm:gap-[29px]">
                             <div className="h-[92px] w-[89px] shrink-0 overflow-hidden bg-white p-1">
                                 {profile.image && (

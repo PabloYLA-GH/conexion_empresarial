@@ -18,14 +18,6 @@ export default function AvisoDePrivacidad() {
                         etapa de la plataforma.
                     </p>
 
-                    <div className="mt-8 rounded-[8px] border border-[#cad5e2] bg-[#f8fafc] p-4 font-arial text-sm leading-6 text-[#314158]">
-                        <strong>Versión preliminar.</strong> Antes de considerar
-                        definitivo este aviso, debe incorporarse el nombre o
-                        razón social y domicilio de la persona responsable del
-                        tratamiento, además de confirmar los plazos de
-                        conservación y los proveedores que intervienen.
-                    </div>
-
                     <div className="mt-8 space-y-8 font-arial text-[15px] leading-7 text-[#45556c]">
                         <section>
                             <h2 className="mb-3 font-heading text-xl font-extrabold text-[#133260]">
